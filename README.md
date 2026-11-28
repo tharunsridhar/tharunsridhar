@@ -122,7 +122,7 @@ Full Stack Developer specializing in AI engineering. I build robust Python backe
 ## More Projects
 
 - **[RAG Explorer](https://github.com/tharunsridhar/doc-chat-rag-explorer)** &ndash; A RAG debugger: chunking lab, 2D embedding map, side-by-side config comparison, retrieval-vs-generation failure diagnosis, and dense / MMR / BM25 / hybrid strategies. `FastAPI` `Chroma` `sentence-transformers` `Groq`
-- **[Restaurant Recommendation System](https://github.com/tharunsridhar/restaurant-recommendation-system)** &ndash; Multimodal (text + CLIP image) vector search with a multi-agent LangGraph workflow for trend, cuisine, and nutrition-aware recommendations. `FastAPI` `LangGraph` `ChromaDB` `CLIP`
+- **[Restaurant Recommendation System](https://github.com/tharunsridhar/restaurant-recommendation-system)** (IBM RAG and Agentic AI capstone) &ndash; Multimodal (text + CLIP image) vector search with a multi-agent LangGraph workflow for trend, cuisine, and nutrition-aware recommendations. `FastAPI` `LangGraph` `ChromaDB` `CLIP`
 - **[Retriever Showdown](https://github.com/tharunsridhar/retriever-showdown)** &ndash; The same question through five retrieval strategies (baseline, MMR, multi-query, BM25, reciprocal rank fusion) side by side. `FastAPI` `LangChain`
 - **[Vector Retrieval Lab](https://github.com/tharunsridhar/vector-retrieval-lab)** &ndash; ChromaDB fundamentals: HNSW index tuning, metadata and full-text filtered search, and RAG retrieval. `FastAPI` `ChromaDB` `Groq`
 - **[Agent Building Blocks](https://github.com/tharunsridhar/agent-building-blocks)** &ndash; Seven panels covering tool creation, manual tool calling, LCEL, agent memory, a SQL agent, and a data-visualization agent. `FastAPI` `LangChain` `LangGraph`
