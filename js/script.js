@@ -558,6 +558,11 @@ const OSS_CONTRIBUTIONS = [
     url: 'https://github.com/AnjalLLL/voxwire',
     desc: 'Self-hostable real-time voice AI calls over WebRTC and phone, with Gemini Live / OpenAI Realtime and tool calling.',
     prs: [
+      { title: 'Added a SILENCE_TIMEOUT_SECONDS setting to hang up silent calls', number: 27, url: 'https://github.com/AnjalLLL/voxwire/pull/27' },
+      { title: 'Cleared Twilio\'s audio buffer when a caller interrupts the AI', number: 24, url: 'https://github.com/AnjalLLL/voxwire/pull/24' },
+      { title: 'Added voxwire calls and voxwire usage CLI commands', number: 26, url: 'https://github.com/AnjalLLL/voxwire/pull/26' },
+      { title: 'Added status and channel filters to the dashboard calls table', number: 25, url: 'https://github.com/AnjalLLL/voxwire/pull/25' },
+      { title: 'Skipped the SFU EndSession call when the SFU never came up', number: 28, url: 'https://github.com/AnjalLLL/voxwire/pull/28' },
       { title: 'Replaced deprecated on_event startup hook with a lifespan handler', number: 19, url: 'https://github.com/AnjalLLL/voxwire/pull/19' }
     ]
   },
@@ -596,6 +601,8 @@ function renderOssStats() {
     'Ayorinha/ayorai-vision-intelligence#23': 'tests', 'Ayorinha/ayorai-vision-intelligence#24': 'docs', 'Ayorinha/ayorai-vision-intelligence#26': 'ci',
     'amd/gaia#6933': 'docs', 'amd/gaia#7001': 'docs', 'amd/gaia#6978': 'fix',
     'AnjalLLL/voxwire#19': 'refactor', 'NexyPy/nexy#351': 'feature',
+    'AnjalLLL/voxwire#24': 'fix', 'AnjalLLL/voxwire#25': 'feature', 'AnjalLLL/voxwire#26': 'feature',
+    'AnjalLLL/voxwire#27': 'feature', 'AnjalLLL/voxwire#28': 'fix',
     'amd/gaia#8541': 'tests',
     'Cygnux-Labs/Tracekit#1046': 'fix', 'antiv/mate#385': 'feature',
     'chunkhound/chunkhound#530': 'fix', 'chunkhound/chunkhound#558': 'docs',
