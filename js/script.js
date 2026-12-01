@@ -669,12 +669,12 @@ const COURSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 
 const CERT_GROUPS = [
   {
-    title: 'AWS Certified Solutions Architect – Associate (SAA-C03) Specialization',
+    title: 'AWS Solutions Architect Associate (SAA-C03) Specialization',
     icon: CERT_ICON,
     collapsible: true,
     issuer: 'Packt · Coursera',
     dateRange: 'Jul 2026',
-    mainItem: { shortName: 'AWS Certified Solutions Architect – Associate (SAA-C03)', date: 'Jul 2026', link: 'https://coursera.org/verify/specialization/288QHZ5FL97M' },
+    mainItem: { shortName: 'AWS Solutions Architect Associate (SAA-C03) Specialization', date: 'Jul 2026', link: 'https://coursera.org/verify/specialization/288QHZ5FL97M' },
     items: [
       { name: 'AWS Foundations and Core Services', issuer: 'Packt · Coursera', date: 'Jul 2026', link: 'https://coursera.org/verify/9A483W5VDOI8' },
       { name: 'AWS Networking, Compute & IAM Architecture', issuer: 'Packt · Coursera', date: 'Jul 2026', link: 'https://coursera.org/verify/81RY6JCL6ZYV' },

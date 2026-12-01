@@ -1,6 +1,6 @@
 # Hi, I'm Tharun Sridhar
 
-## `Full Stack Dev` | `AI Engineer`
+## `Software Engineer` | `LLM Applications` | `Full Stack`
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
@@ -11,7 +11,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
 
-Full Stack Developer specializing in AI engineering. I build robust Python backends and scalable JavaScript applications, from REST APIs and database integration to RAG pipelines and LLM-powered automation.
+Software engineer building LLM applications and full stack products. I build robust Python backends and scalable JavaScript applications, from REST APIs and database integration to RAG pipelines and LLM-powered automation.
 
 - Full stack: JavaScript / TypeScript / React / Node.js on the web side, Python (Django, FastAPI) on the backend
 - REST API design, database integration, concurrency-safe backends, and role-based access control
