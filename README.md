@@ -71,7 +71,7 @@ Software engineer building LLM applications and full stack products. I build rob
 - Media goes to the ImageKit CDN; only the owner of a post can delete it
 - API and frontend served from a single process, so no CORS setup is needed
 
-[GitHub](https://github.com/tharunsridhar/photoshare-api)
+[GitHub (FastAPI version)](https://github.com/tharunsridhar/photoshare-api/tree/fastapi)
 
 ---
 
@@ -121,7 +121,8 @@ Software engineer building LLM applications and full stack products. I build rob
 
 ## More Projects
 
-- **[RAG Explorer](https://github.com/tharunsridhar/doc-chat-rag-explorer)** &ndash; A RAG debugger: chunking lab, 2D embedding map, side-by-side config comparison, retrieval-vs-generation failure diagnosis, and dense / MMR / BM25 / hybrid strategies. `FastAPI` `Chroma` `sentence-transformers` `Groq`
+- **[AgentLens](https://github.com/tharunsridhar/agentlens)** &ndash; Traces and evaluates LangGraph agents, compares two versions with a paired bootstrap, and fails CI when quality drops. 11 evaluators, 353 tests, 96% coverage in CI. `Python` `LangGraph` `GitHub Actions`
+- **[FixCompass](https://github.com/tharunsridhar/fixcompass)** &ndash; Reads a GitHub issue and names up to 5 files likely to need changes, using an AI agent that explores the code without running it. 527 tests, 97% coverage in CI; no large-scale agent score yet. `Python` `Groq` `Docker`
 - **[Restaurant Recommendation System](https://github.com/tharunsridhar/restaurant-recommendation-system)** (IBM RAG and Agentic AI capstone) &ndash; Multimodal (text + CLIP image) vector search with a multi-agent LangGraph workflow for trend, cuisine, and nutrition-aware recommendations. `FastAPI` `LangGraph` `ChromaDB` `CLIP`
 - **[Retriever Showdown](https://github.com/tharunsridhar/retriever-showdown)** &ndash; The same question through five retrieval strategies (baseline, MMR, multi-query, BM25, reciprocal rank fusion) side by side. `FastAPI` `LangChain`
 - **[Vector Retrieval Lab](https://github.com/tharunsridhar/vector-retrieval-lab)** &ndash; ChromaDB fundamentals: HNSW index tuning, metadata and full-text filtered search, and RAG retrieval. `FastAPI` `ChromaDB` `Groq`
@@ -139,7 +140,7 @@ Software engineer building LLM applications and full stack products. I build rob
 - **[semantica-agi/semantica](https://github.com/semantica-agi/semantica)** &ndash; Made `abductive_reasoning` accept strings and rules and return JSON ([#2265](https://github.com/semantica-agi/semantica/pull/2265))
 - **[Cygnux-Labs/Tracekit](https://github.com/Cygnux-Labs/Tracekit)** &ndash; Persisted answered approval ids so a restart does not re-suggest ([#1046](https://github.com/Cygnux-Labs/Tracekit/pull/1046))
 - **[antiv/mate](https://github.com/antiv/mate)** &ndash; LangGraph support for input_schema, output_schema and include_contents ([#385](https://github.com/antiv/mate/pull/385))
-- **[chunkhound/chunkhound](https://github.com/chunkhound/chunkhound)** &ndash; Fixed `last_n_commits` to mean N commits ([#530](https://github.com/chunkhound/chunkhound/pull/530)) and documented the merged-branch edge case ([#558](https://github.com/chunkhound/chunkhound/pull/558))
+- **[chunkhound/chunkhound](https://github.com/chunkhound/chunkhound)** &ndash; Fixed `last_n_commits` failing on merge histories ([#530](https://github.com/chunkhound/chunkhound/pull/530)), then documented the remaining merged-branch overshoot ([#558](https://github.com/chunkhound/chunkhound/pull/558))
 - **[amd/gaia](https://github.com/amd/gaia)** &ndash; Used a hub-only fixture skill in the skills lifecycle eval scenarios ([#8541](https://github.com/amd/gaia/pull/8541)), installed the `ui` extra in the CI guide workflows ([#6933](https://github.com/amd/gaia/pull/6933)), refused to index unreadable RAG documents ([#6978](https://github.com/amd/gaia/pull/6978)) and dropped dead links from the v0.25.2 release notes ([#7001](https://github.com/amd/gaia/pull/7001))
 - **[AnjalLLL/voxwire](https://github.com/AnjalLLL/voxwire)** &ndash; Added a silent-call timeout ([#27](https://github.com/AnjalLLL/voxwire/pull/27)), Twilio audio-buffer clearing on interruption ([#24](https://github.com/AnjalLLL/voxwire/pull/24)), `voxwire calls` and `voxwire usage` CLI commands ([#26](https://github.com/AnjalLLL/voxwire/pull/26)) and dashboard call filters ([#25](https://github.com/AnjalLLL/voxwire/pull/25)), skipped a doomed SFU `EndSession` call ([#28](https://github.com/AnjalLLL/voxwire/pull/28)) and replaced the deprecated `on_event` startup hook with a lifespan handler ([#19](https://github.com/AnjalLLL/voxwire/pull/19))
 

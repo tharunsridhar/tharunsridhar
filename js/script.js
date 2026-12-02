@@ -222,7 +222,7 @@ const PROJECTS = [
       'API and frontend served from a single process, so no CORS setup is needed'
     ],
     tags: ['Python Backend', 'FastAPI', 'Async SQLAlchemy', 'JWT', 'ImageKit'],
-    links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/photoshare-api', icon: 'github' }]
+    links: [{ label: 'GitHub (FastAPI version)', href: 'https://github.com/tharunsridhar/photoshare-api/tree/fastapi', icon: 'github' }]
   },
   {
     title: 'Finvoro',
@@ -502,8 +502,8 @@ const OSS_CONTRIBUTIONS = [
     url: 'https://github.com/chunkhound/chunkhound',
     desc: 'Code-context search and MCP tooling for understanding an entire codebase.',
     prs: [
-      { title: 'Made last_n_commits mean N commits, not N first-parents', number: 530, url: 'https://github.com/chunkhound/chunkhound/pull/530' },
-      { title: 'Documented that last_n_commits ranges can include extra merged-branch commits', number: 558, url: 'https://github.com/chunkhound/chunkhound/pull/558' }
+      { title: 'Fixed last_n_commits failing on merge histories', number: 530, url: 'https://github.com/chunkhound/chunkhound/pull/530' },
+      { title: 'Documented the remaining merged-branch overshoot in last_n_commits', number: 558, url: 'https://github.com/chunkhound/chunkhound/pull/558' }
     ]
   },
   {
