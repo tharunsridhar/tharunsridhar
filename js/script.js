@@ -175,6 +175,17 @@ const MRFIX_DIAGRAM = archDiagram({
   arrows: [{ d: 'M90 110H128', both: true }, 'M280 95H300V46H338', 'M280 125H300V163H338']
 });
 
+const AGENTLENS_DIAGRAM = archDiagram({
+  label: 'AgentLens architecture: a LangGraph agent reports through one callback handler into a local SQLite file shown in a React dashboard, and 11 evaluators with a paired bootstrap comparison fail CI on regressions',
+  boxes: [
+    { x: 8, y: 90, w: 86, h: 40, lines: ['LangGraph', 'agent'] },
+    { x: 114, y: 70, w: 176, h: 80, lines: ['Callback handler', 'nodes · LLM · tools', 'latency · tokens · cost'], hl: true },
+    { x: 340, y: 24, w: 150, h: 44, lines: ['SQLite + FastAPI', 'React dashboard'] },
+    { x: 340, y: 130, w: 150, h: 66, lines: ['11 evaluators', 'paired bootstrap', 'exit 1 on drop'] }
+  ],
+  arrows: ['M94 110H112', 'M290 95H314V46H338', 'M290 125H314V163H338']
+});
+
 const PROJECTS = [
   {
     title: 'Inventra',
@@ -254,6 +265,20 @@ const PROJECTS = [
       { label: 'GitHub', href: 'https://github.com/tharunsridhar/Trailmark', icon: 'github' },
       { label: 'Live Demo', href: 'https://trailmark-seven.vercel.app/', icon: 'external' }
     ]
+  },
+  {
+    title: 'AgentLens',
+    visual: AGENTLENS_DIAGRAM,
+    category: 'AI Engineering',
+    role: ['AI Dev', 'Backend Dev'],
+    subtitle: 'Tracing and Evaluation for LangGraph Agents',
+    desc: [
+      'One callback handler records every node, model call, tool call and error with latency, tokens and cost, shown in a React dashboard; everything stays in one local SQLite file',
+      '11 evaluators and a paired bootstrap comparison fail CI on regressions: in 20 repeats it never failed identical agents and caught every 10-point drop (scripted model, 30 cases)',
+      'Median tracing overhead 1.2% on 200 ms model calls; 353 tests with 96% coverage in CI'
+    ],
+    tags: ['AI Dev', 'LangGraph', 'FastAPI', 'SQLite', 'React', 'Pytest'],
+    links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/agentlens', icon: 'github' }]
   },
   {
     title: 'MCP Agent Toolkit',
