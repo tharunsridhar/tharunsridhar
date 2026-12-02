@@ -186,6 +186,17 @@ const AGENTLENS_DIAGRAM = archDiagram({
   arrows: ['M94 110H112', 'M290 95H314V46H338', 'M290 125H314V163H338']
 });
 
+const FIXCOMPASS_DIAGRAM = archDiagram({
+  label: 'FixCompass architecture: a GitHub issue goes to an agent that explores the code as it was before the fix through read-only tools and names up to 5 files, which are scored against the files the real fix changed and against a keyword search baseline',
+  boxes: [
+    { x: 8, y: 90, w: 86, h: 40, lines: ['GitHub', 'issue'] },
+    { x: 114, y: 70, w: 176, h: 80, lines: ['Agent loop', 'read-only code tools', 'code before the fix'], hl: true },
+    { x: 340, y: 24, w: 150, h: 44, lines: ['Names up to', '5 files'] },
+    { x: 340, y: 130, w: 150, h: 66, lines: ['Scored vs real fix', 'recall at 5', 'BM25 baseline'] }
+  ],
+  arrows: ['M94 110H112', 'M290 95H314V46H338', 'M290 125H314V163H338']
+});
+
 const PROJECTS = [
   {
     title: 'Inventra',
@@ -281,6 +292,23 @@ const PROJECTS = [
     links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/agentlens', icon: 'github' }]
   },
   {
+    title: 'FixCompass',
+    visual: FIXCOMPASS_DIAGRAM,
+    category: 'AI Engineering',
+    role: ['AI Dev', 'Backend Dev'],
+    subtitle: 'Names the Files an Issue Is Likely to Touch',
+    desc: [
+      'Command line tool that reads a GitHub issue and names up to 5 files likely to need changes; the agent explores the code as it was before the fix through read-only tools',
+      'Builds test cases from merged pull requests that close one issue and scores answers against the files the fix changed; test files, documents and lock files never count',
+      'Measured against a keyword search baseline: on 5 cases the agent scored 0.27 against 0.26, too few to say which is better; 538 tests pass with a fake model and saved replies'
+    ],
+    tags: ['AI Dev', 'Python', 'LLM Agent', 'Evaluation', 'Pytest'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/tharunsridhar/fixcompass', icon: 'github' },
+      { label: 'Demo Video', href: 'https://github.com/tharunsridhar/fixcompass/releases/download/v0.1.0/fixcompass-open-issue.mp4', icon: 'external' }
+    ]
+  },
+  {
     title: 'MCP Agent Toolkit',
     visual: MCP_DIAGRAM,
     category: 'AI Engineering',
@@ -345,7 +373,7 @@ function projectCard(p, i) {
 }
 
 function renderProjects() {
-  const order = ['Trailmark', 'Inventra', 'FixItBro'];
+  const order = ['Trailmark', 'Inventra', 'FixItBro', 'AgentLens', 'FixCompass'];
   const rank = t => { const i = order.indexOf(t); return i < 0 ? order.length : i; };
   const sorted = [...PROJECTS].sort((a, b) => rank(a.title) - rank(b.title));
   document.getElementById('projectsGrid').innerHTML = sorted.map(projectCard).join('');
