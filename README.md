@@ -1,6 +1,6 @@
 # Hi, I'm Tharun Sridhar
 
-## `Software Engineer` | `LLM Applications` | `Full Stack`
+## `Software Engineer` 
 
 Software engineer (B.Tech CSE, VIT '26, Bengaluru) building LLM applications and full stack products: Python and Node.js backends, React front ends, RAG pipelines and agents. Portfolio: [tharunsridhar.github.io/tharunsridhar](https://tharunsridhar.github.io/tharunsridhar/)
 
