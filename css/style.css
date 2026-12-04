@@ -26,7 +26,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a0b10;
+    --bg: #000000;
     --bg-alt: #0e1017;
     --surface: #12141c;
     --surface-2: #171a24;
@@ -43,7 +43,7 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a0b10;
+  --bg: #000000;
   --bg-alt: #0e1017;
   --surface: #12141c;
   --surface-2: #171a24;
@@ -251,6 +251,8 @@ svg { width: 1.1em; height: 1.1em; }
   background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%);
   transition: background 0.15s ease;
 }
+/* mouse-following glow removed */
+.cursor-glow { display: none; }
 @media (max-width: 900px) { .cursor-glow { display: none; } }
 
 /* ========================= NAV ========================= */
@@ -403,6 +405,8 @@ svg { width: 1.1em; height: 1.1em; }
   filter: blur(90px);
   opacity: 0.16;
 }
+/* corner glows removed */
+.glow { display: none; }
 .glow-1 { width: 480px; height: 480px; background: var(--accent); top: -120px; right: -80px; }
 .glow-2 { width: 420px; height: 420px; background: var(--accent-2); bottom: -140px; left: -100px; }
 
@@ -446,7 +450,7 @@ svg { width: 1.1em; height: 1.1em; }
 
 .hero-social { display: flex; gap: 0.9rem; }
 .hero-social a {
-  width: 42px; height: 42px;
+  width: 54px; height: 54px;
   border-radius: 50%;
   border: 1px solid var(--border);
   display: grid;
@@ -460,16 +464,16 @@ svg { width: 1.1em; height: 1.1em; }
   border-color: var(--accent);
   transform: translateY(-3px);
 }
+.hero-social a svg { width: 26px; height: 26px; }
 
 .hero-photo { position: relative; justify-self: center; }
 .photo-ring {
   width: min(360px, 80vw);
-  aspect-ratio: 1;
-  border-radius: 34% 66% 62% 38% / 42% 38% 62% 58%;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
   overflow: hidden;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  animation: morph 10s ease-in-out infinite;
   position: relative;
 }
 .photo-ring::before {
@@ -480,11 +484,7 @@ svg { width: 1.1em; height: 1.1em; }
   border-radius: inherit;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
 }
-.photo-ring img { width: 100%; height: 100%; object-fit: cover; }
-@keyframes morph {
-  0%, 100% { border-radius: 34% 66% 62% 38% / 42% 38% 62% 58%; }
-  50% { border-radius: 62% 38% 38% 62% / 58% 62% 38% 42%; }
-}
+.photo-ring img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 
 .badge-row {
   display: flex;
@@ -1361,8 +1361,8 @@ a.pr-dot:hover { transform: scale(1.35); }
 .oss-toggle:hover { border-color: var(--accent); transform: translateY(-2px); }
 
 
-/* ---------- Skills: stack layers. Each category is a layer, lightest on top; shades are mixed from the theme so light and dark both work ---------- */
-.stack-layers { display: grid; gap: 3px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--border); }
+/* ---------- Skills: stack layers. Each category is a layer, lightest on top. Light mode mixes shades from the theme; dark mode uses the exact black/grey ladder ---------- */
+.stack-layers { display: grid; gap: 3px; border-radius: var(--radius-lg); overflow: hidden; }
 .layer { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: center; padding: 18px 26px; background: color-mix(in srgb, var(--text) calc(var(--tint) * 1%), var(--surface)); }
 .layer:nth-child(1) { --tint: 9; }
 .layer:nth-child(2) { --tint: 7.5; }
@@ -1377,3 +1377,27 @@ a.pr-dot:hover { transform: scale(1.35); }
 .sk-chip { padding: 3px 12px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--text); font-size: 0.8rem; transition: border-color 0.2s, background 0.2s, color 0.2s; }
 .sk-chip:hover { border-color: var(--accent); background: var(--bg); color: var(--accent); }
 @media (max-width: 720px) { .layer { grid-template-columns: 1fr; gap: 10px; padding: 16px 18px; } }
+
+/* dark mode: black and grey ladder, white chip hover */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .layer { background: #232323; }
+  :root:not([data-theme="light"]) .layer:nth-child(2) { background: #1e1e1e; }
+  :root:not([data-theme="light"]) .layer:nth-child(3) { background: #191919; }
+  :root:not([data-theme="light"]) .layer:nth-child(4) { background: #151515; }
+  :root:not([data-theme="light"]) .layer:nth-child(5) { background: #121212; }
+  :root:not([data-theme="light"]) .layer:nth-child(6) { background: #0f0f0f; }
+  :root:not([data-theme="light"]) .layer:nth-child(7) { background: #0c0c0c; }
+  :root:not([data-theme="light"]) .layer:nth-child(8) { background: #090909; }
+  :root:not([data-theme="light"]) .sk-chip { border-color: #343434; background: rgba(0, 0, 0, 0.55); }
+  :root:not([data-theme="light"]) .sk-chip:hover { border-color: #fff; background: #000; color: var(--text); }
+}
+:root[data-theme="dark"] .layer { background: #232323; }
+:root[data-theme="dark"] .layer:nth-child(2) { background: #1e1e1e; }
+:root[data-theme="dark"] .layer:nth-child(3) { background: #191919; }
+:root[data-theme="dark"] .layer:nth-child(4) { background: #151515; }
+:root[data-theme="dark"] .layer:nth-child(5) { background: #121212; }
+:root[data-theme="dark"] .layer:nth-child(6) { background: #0f0f0f; }
+:root[data-theme="dark"] .layer:nth-child(7) { background: #0c0c0c; }
+:root[data-theme="dark"] .layer:nth-child(8) { background: #090909; }
+:root[data-theme="dark"] .sk-chip { border-color: #343434; background: rgba(0, 0, 0, 0.55); }
+:root[data-theme="dark"] .sk-chip:hover { border-color: #fff; background: #000; color: var(--text); }
