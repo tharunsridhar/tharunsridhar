@@ -1360,3 +1360,20 @@ a.pr-dot:hover { transform: scale(1.35); }
 }
 .oss-toggle:hover { border-color: var(--accent); transform: translateY(-2px); }
 
+
+/* ---------- Skills: stack layers. Each category is a layer, lightest on top; shades are mixed from the theme so light and dark both work ---------- */
+.stack-layers { display: grid; gap: 3px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--border); }
+.layer { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: center; padding: 18px 26px; background: color-mix(in srgb, var(--text) calc(var(--tint) * 1%), var(--surface)); }
+.layer:nth-child(1) { --tint: 9; }
+.layer:nth-child(2) { --tint: 7.5; }
+.layer:nth-child(3) { --tint: 6; }
+.layer:nth-child(4) { --tint: 4.8; }
+.layer:nth-child(5) { --tint: 3.6; }
+.layer:nth-child(6) { --tint: 2.6; }
+.layer:nth-child(7) { --tint: 1.7; }
+.layer:nth-child(8) { --tint: 0.9; }
+.layer-name { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; margin: 0; color: var(--text); }
+.layer-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.sk-chip { padding: 3px 12px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--text); font-size: 0.8rem; transition: border-color 0.2s, background 0.2s, color 0.2s; }
+.sk-chip:hover { border-color: var(--accent); background: var(--bg); color: var(--accent); }
+@media (max-width: 720px) { .layer { grid-template-columns: 1fr; gap: 10px; padding: 16px 18px; } }
