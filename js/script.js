@@ -622,32 +622,50 @@ const OSS_CONTRIBUTIONS = [
 
 ];
 
-function renderOssCard(c) {
-  return `
-    <div class="accomplish-card reveal">
-      <div class="accomplish-head">
-        <h3><span class="accomplish-icon">${ICONS.github}</span>${c.repo}</h3>
-        <a class="accomplish-link" href="${c.url}" target="_blank" rel="noopener">View repo &rarr;</a>
-      </div>
-      <p style="color:var(--text-muted);font-size:0.9rem;margin:0 0 1.4rem;">${c.desc}</p>
-      <div class="cert-mini-list">
-        ${c.prs.map(p => `
-          <a class="cert-mini" href="${p.url}" target="_blank" rel="noopener">
-            <span class="cert-mini-name">${p.title} <span style="color:var(--text-faint);font-weight:400;">#${p.number}</span></span>
-            <span class="cert-mini-status${p.status === 'review' ? ' review' : ''}">${p.status === 'review' ? 'In review' : 'Merged'}</span>
-          </a>`).join('')}
-      </div>
-    </div>`;
+/* All merged PRs open in a pop-up window on demand, so the page itself stays short. */
+function renderPrPopup() {
+  const groups = OSS_CONTRIBUTIONS.map(c => ({ c, prs: c.prs.filter(p => p.status !== 'review') }))
+    .filter(g => g.prs.length).sort((a, b) => b.prs.length - a.prs.length);
+  const total = groups.reduce((n, g) => n + g.prs.length, 0);
+  const body = groups.map(({ c, prs }) => {
+    const [owner, name] = c.repo.split('/');
+    return `
+      <section class="pr-pop-repo">
+        <h3><a href="${c.url}" target="_blank" rel="noopener"><span class="o">${owner}/</span>${name}</a><b>${prs.length}</b></h3>
+        <ul>${prs.map(p => `
+          <li><a href="${p.url}" target="_blank" rel="noopener"><span class="pn">#${p.number}</span><span class="pt">${p.title}</span></a></li>`).join('')}
+        </ul>
+      </section>`;
+  }).join('');
+  const dlg = document.createElement('dialog');
+  dlg.className = 'pr-pop';
+  dlg.setAttribute('aria-label', 'All merged pull requests');
+  dlg.innerHTML = `
+    <div class="pr-pop-head"><h2>${total} merged pull requests</h2>
+      <button type="button" class="pr-pop-close" aria-label="Close">&times;</button></div>
+    <div class="pr-pop-body">${body}</div>`;
+  document.body.appendChild(dlg);
+  const close = () => dlg.close();
+  dlg.querySelector('.pr-pop-close').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => document.documentElement.classList.remove('pr-pop-open'));
+  document.getElementById('ossGrid').innerHTML = `
+    <button type="button" class="pr-pop-btn" id="prPopBtn" aria-label="Show all ${total} merged pull requests">Info</button>`;
+  document.getElementById('prPopBtn').addEventListener('click', () => {
+    document.documentElement.classList.add('pr-pop-open');
+    dlg.showModal();
+  });
 }
-
 function renderOssStats() {
   const all = OSS_CONTRIBUTIONS.flatMap(c => c.prs.map(p => ({ ...p, repo: c.repo })));
   const merged = all.filter(p => p.status !== 'review');
   const review = all.filter(p => p.status === 'review');
-  const repoCount = list => new Set(list.map(p => p.repo)).size;
-  const dot = p => `<a class="pr-dot${p.status === 'review' ? ' review' : ''}" href="${p.url}" target="_blank" rel="noopener"
-       title="${p.repo} #${p.number}: ${p.title}"></a>`;
-  const dots = [...merged, ...review].map(dot).join('');
+  // PRs opened and waiting for a maintainer reply. Kept as a plain count (no per-PR links); update when it changes.
+  const WAITING_PRS = 2;
+  const waiting = review.length + WAITING_PRS;
+  const totalPRs = merged.length + waiting;
+  const mergedDeg = totalPRs ? merged.length / totalPRs * 360 : 0;
+  const statusStops = waiting ? `var(--accent) 0deg ${mergedDeg}deg, #f59e0b ${mergedDeg}deg 360deg` : 'var(--accent) 0deg 360deg';
   const TYPE_OF = {
     'django-guardian/django-guardian#1030': 'fix',
     'drkrillo/good-first-issues#167': 'fix', 'drkrillo/good-first-issues#170': 'fix', 'drkrillo/good-first-issues#172': 'ci',
@@ -678,11 +696,16 @@ function renderOssStats() {
       </div>
     </div>
     <div class="oss-hero oss-box oss-box-dots reveal">
-      <div class="dots-legend">
-        <span><i class="pr-dot"></i><b>${merged.length}</b> Merged</span>
-        ${review.length ? `<span><i class="pr-dot review"></i><b class="rv">${review.length}</b> In review</span>` : ''}
+      <div class="oss-hero-top">
+        <div class="type-donut" style="background:conic-gradient(${statusStops})" role="img" aria-label="${merged.length} merged, ${waiting} waiting for reply, out of ${totalPRs} pull requests">
+          <div class="type-donut-c"><span class="oss-hero-num">${totalPRs}</span><small>total PRs</small></div>
+        </div>
+        <div class="type-legend">
+          <span class="oss-hero-label">Pull request status</span>
+          <span class="type-item"><i style="background:var(--accent)"></i>Merged <b>${merged.length}</b></span>
+          <span class="type-item"><i class="wait"></i>Waiting for reply <b>${waiting}</b></span>
+        </div>
       </div>
-      <div class="pr-dots" aria-label="Every merged pull request">${dots}</div>
     </div>`;
   const star = '&#9733;';
   document.getElementById('heroProof').innerHTML = [
@@ -708,8 +731,7 @@ function renderOssStats() {
 
 function renderOssContributions() {
   renderOssStats();
-  const grid = document.getElementById('ossGrid');
-  grid.innerHTML = OSS_CONTRIBUTIONS.map(renderOssCard).join('');
+  renderPrPopup();
   window.dispatchEvent(new Event('content-injected'));
 }
 renderOssContributions();
@@ -895,20 +917,6 @@ document.querySelectorAll('.resume-menu').forEach(menu => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 });
 
-
-/* Open source: repo cards stay hidden until "View details" is clicked */
-(function () {
-  const btn = document.getElementById('ossToggle'), grid = document.getElementById('ossGrid');
-  if (!btn || !grid) return;
-  btn.addEventListener('click', () => {
-    const open = grid.hidden;
-    grid.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
-    btn.firstChild.textContent = open ? 'Hide details ' : 'View details ';
-    btn.querySelector('span').innerHTML = open ? '&#9652;' : '&#9662;';
-    if (open) window.dispatchEvent(new Event('content-injected'));
-  });
-})();
 
 /* AI tools card: pull a tile anywhere; on release it springs back to its slot */
 (function aiToolsDrag() {

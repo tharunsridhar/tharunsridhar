@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{localStorage.removeItem('palette');var p=new URLSearchParams(location.search).get('palette');if(p==='2'||p==='3'||p==='4'||p==='5'||p==='6')document.documentElement.setAttribute('data-palette',p);}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=43">
+<link rel="stylesheet" href="css/style.css?v=44">
 </head>
 <body>
 
@@ -213,9 +213,8 @@
       <h2 class="section-title reveal">Merged into main</h2>
       <p class="section-sub reveal">Pull requests accepted into other people&rsquo;s repos, working against real codebases and maintainers.</p>
       <div class="oss-stats" id="ossStats"></div>
-      <button type="button" class="oss-toggle" id="ossToggle" aria-expanded="false" aria-controls="ossGrid">View details <span aria-hidden="true">&#9662;</span></button>
-      <div class="accomplish-grid" id="ossGrid" hidden>
-        <!-- Open source contribution cards injected by js/script.js -->
+      <div class="repo-grid" id="ossGrid">
+        <!-- Open source repo cards injected by js/script.js -->
       </div>
     </div>
   </section>
@@ -313,6 +312,6 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=19"></script>
+<script src="js/script.js?v=20"></script>
 </body>
 </html>
