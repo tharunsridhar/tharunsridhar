@@ -829,6 +829,22 @@ svg { width: 1.1em; height: 1.1em; }
 .project-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--shadow); }
 .project-card.hidden { display: none; }
 
+/* Dark mode: neutral black shades instead of blue-tinted ones on project cards */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-palette]) .project-card {
+    --surface: #0a0a0a;
+    --surface-2: #111111;
+    --border: #2a2a2a;
+    --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+  }
+}
+:root[data-theme="dark"]:not([data-palette]) .project-card {
+  --surface: #0a0a0a;
+  --surface-2: #111111;
+  --border: #2a2a2a;
+  --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
 .project-top { margin-bottom: 0.9rem; }
 .project-visual {
   background: var(--surface-2);
@@ -1392,6 +1408,7 @@ html.pr-pop-open { overflow: hidden; }
 .sk-chip { padding: 3px 12px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--text); font-size: 0.8rem; transition: border-color 0.2s, background 0.2s, color 0.2s; }
 .sk-chip:hover { border-color: var(--accent); background: var(--bg); color: var(--accent); }
 @media (max-width: 720px) { .layer { grid-template-columns: 1fr; gap: 10px; padding: 16px 18px; } }
+
 
 /* dark mode: black and grey ladder, white chip hover */
 @media (prefers-color-scheme: dark) {
