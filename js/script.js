@@ -94,27 +94,34 @@ function archDiagram({ label, boxes, arrows, notes = [] }) {
 }
 
 const INVENTRA_DIAGRAM = archDiagram({
-  label: 'Inventra architecture: client to AWS load balancer to Django and DRF, backed by PostgreSQL and Redis, with a Celery worker and Beat schedule consuming jobs from Redis',
+  label: 'Inventra architecture: client to Django and DRF, backed by PostgreSQL and Redis, with a Celery worker and Beat schedule consuming jobs from Redis',
   boxes: [
-    { x: 8, y: 90, w: 72, h: 40, lines: ['Client'] },
-    { x: 100, y: 90, w: 76, h: 40, lines: ['AWS ALB'] },
-    { x: 196, y: 75, w: 116, h: 70, lines: ['Django + DRF', 'JWT · RBAC'], hl: true },
+    { x: 8, y: 90, w: 82, h: 40, lines: ['Client'] },
+    { x: 130, y: 75, w: 150, h: 70, lines: ['Django + DRF', 'JWT · RBAC'], hl: true },
     { x: 352, y: 14, w: 110, h: 44, lines: ['PostgreSQL', 'stock ledger'] },
     { x: 352, y: 88, w: 110, h: 44, lines: ['Redis', 'cache + broker'] },
     { x: 352, y: 162, w: 110, h: 44, lines: ['Celery worker', '+ Beat schedule'] }
   ],
-  arrows: ['M80 110H98', 'M176 110H194', 'M312 100H332V36H350', 'M312 110H350', 'M407 132V160', 'M462 184H492V36H464']
+  arrows: ['M90 110H128', 'M280 100H318V36H350', 'M280 110H350', 'M407 132V160', 'M462 184H492V36H464']
 });
 
 const FINVORO_DIAGRAM = archDiagram({
-  label: 'Finvoro architecture: client to a versioned Django REST Framework API with JWT, backed by PostgreSQL, with generated Swagger and ReDoc docs',
+  label: 'Finvoro architecture: a browser calls a versioned Django REST Framework API behind a JWT router; viewsets return only the signed-in user rows, serializers validate, read-only reports compute balances in one query, and PostgreSQL constraints back it all up; Swagger and ReDoc are generated from the code',
   boxes: [
-    { x: 8, y: 90, w: 82, h: 40, lines: ['Client'] },
-    { x: 130, y: 70, w: 150, h: 80, lines: ['Django REST', 'JWT · /api/v1/', 'per-user ownership'], hl: true },
-    { x: 340, y: 24, w: 150, h: 44, lines: ['Swagger / ReDoc', 'drf-spectacular'] },
-    { x: 340, y: 152, w: 150, h: 44, lines: ['PostgreSQL', 'live balances'] }
+    { x: 8, y: 8, w: 84, h: 40, lines: ['Browser', 'Bearer JWT'] },
+    { x: 116, y: 8, w: 124, h: 40, lines: ['URL router', 'JWT · /api/v1/'], hl: true },
+    { x: 116, y: 62, w: 124, h: 40, lines: ['users app', 'register · login'] },
+    { x: 116, y: 170, w: 124, h: 40, lines: ['Swagger / ReDoc', 'drf-spectacular'] },
+    { x: 264, y: 8, w: 124, h: 40, lines: ['ViewSets', 'own rows only'], hl: true },
+    { x: 264, y: 62, w: 124, h: 40, lines: ['Serializers', 'validate first'] },
+    { x: 264, y: 116, w: 124, h: 40, lines: ['Reports', 'read-only'] },
+    { x: 264, y: 170, w: 124, h: 40, lines: ['with_balance()', '1 query'] },
+    { x: 412, y: 8, w: 100, h: 202, lines: ['PostgreSQL', 'constraints', '+ indexes'] }
   ],
-  arrows: [{ d: 'M90 110H128', both: true }, 'M280 95H300V46H338', 'M280 125H300V174H338']
+  arrows: [
+    { d: 'M92 28H114', both: true }, 'M178 48V60', 'M240 28H262', 'M326 48V60', 'M388 82H410',
+    'M240 38H250V136H262', 'M326 156V168', 'M388 136H410', 'M388 190H410', 'M116 38H100V190H114'
+  ]
 });
 
 const MCP_DIAGRAM = archDiagram({
@@ -130,14 +137,27 @@ const MCP_DIAGRAM = archDiagram({
 });
 
 const TRAILMARK_DIAGRAM = archDiagram({
-  label: 'Trailmark architecture: authorised sources (repo export, documents, chat, tasks) feed a FastAPI pipeline where an LLM must quote its sources and a second call checks each claim, then a lead reviews and approves, and the incoming member sees a redacted, permission-filtered handover stored in PostgreSQL',
+  label: 'Trailmark architecture: repo, documents, chat and tasks feed an LLM extract step; a code check confirms every quote exists in its source, a second LLM call verifies each claim, rules in code add conflicts and gaps, a lead reviews and approves into PostgreSQL, and the incoming member sees only role-permitted, redacted statements',
   boxes: [
-    { x: 8, y: 70, w: 104, h: 60, lines: ['Sources', 'repo · docs', 'chat · tasks'] },
-    { x: 140, y: 60, w: 160, h: 80, lines: ['FastAPI pipeline', 'quote check', 'claim verifier'], hl: true },
-    { x: 340, y: 24, w: 150, h: 44, lines: ['Lead review', 'approve + version'] },
-    { x: 340, y: 130, w: 150, h: 66, lines: ['PostgreSQL', 'role access', 'redacted view'] }
+    { x: 8, y: 17, w: 64, h: 30, lines: ['Repo'] },
+    { x: 8, y: 63, w: 64, h: 30, lines: ['Docs'] },
+    { x: 8, y: 109, w: 64, h: 30, lines: ['Chat'] },
+    { x: 8, y: 155, w: 64, h: 30, lines: ['Tasks'] },
+    { x: 104, y: 12, w: 116, h: 40, lines: ['Extract', 'claims + quotes'] },
+    { x: 244, y: 12, w: 108, h: 40, lines: ['Quote check', 'done in code'] },
+    { x: 376, y: 12, w: 136, h: 40, lines: ['Claim verifier', '2nd LLM call'], hl: true },
+    { x: 376, y: 88, w: 136, h: 40, lines: ['Rules in code', 'conflicts · gaps'] },
+    { x: 228, y: 88, w: 124, h: 40, lines: ['Lead review', 'approve + version'] },
+    { x: 104, y: 88, w: 104, h: 40, lines: ['PostgreSQL', 'versions · roles'] },
+    { x: 104, y: 164, w: 116, h: 40, lines: ['Role access', 'per source piece'] },
+    { x: 244, y: 164, w: 108, h: 40, lines: ['Redaction', 'secrets masked'] },
+    { x: 376, y: 164, w: 136, h: 40, lines: ['Incoming member', 'approved only'] }
   ],
-  arrows: ['M112 100H138', 'M300 88H320V46H338', 'M300 112H320V163H338']
+  arrows: [
+    'M72 32H102', 'M72 78H86V32H102', 'M72 124H86V32H102', 'M72 170H86V32H102',
+    'M220 32H242', 'M352 32H374', 'M444 52V86', 'M376 108H354', 'M228 108H210',
+    'M156 128V162', 'M220 184H242', 'M352 184H374'
+  ]
 });
 
 const TASK_AGENT_DIAGRAM = archDiagram({
@@ -153,48 +173,70 @@ const TASK_AGENT_DIAGRAM = archDiagram({
   arrows: ['M80 110H98', 'M176 110H194', { d: 'M322 92H342V36H360', both: true }, { d: 'M322 110H360', both: true }, 'M322 128H342V184H360']
 });
 
-const PHOTOSHARE_DIAGRAM = archDiagram({
-  label: 'PhotoShare API architecture: client to a single async FastAPI process with JWT auth and ownership checks, backed by a SQLAlchemy database and the ImageKit CDN for media',
-  boxes: [
-    { x: 8, y: 90, w: 82, h: 40, lines: ['Client'] },
-    { x: 130, y: 70, w: 150, h: 80, lines: ['FastAPI (async)', 'JWT · fastapi-users', 'owner-only delete'], hl: true },
-    { x: 340, y: 40, w: 150, h: 44, lines: ['ImageKit CDN', 'photos + video'] },
-    { x: 340, y: 136, w: 150, h: 44, lines: ['SQLAlchemy', 'UUID-keyed posts'] }
-  ],
-  arrows: [{ d: 'M90 110H128', both: true }, 'M280 95H300V62H338', 'M280 125H300V158H338']
-});
-
 const MRFIX_DIAGRAM = archDiagram({
-  label: 'FixItBro architecture: React client to an Express and TypeScript API with JWT cookies and per-provider advisory locks, backed by PostgreSQL where an exclusion constraint rejects overlapping bookings',
+  label: 'FixItBro architecture: a React app calls an Express and TypeScript API through JWT middleware and Zod-validated routers; createBooking, availableSlots, transitionBooking and expiry timers all write to PostgreSQL, where an exclusion constraint rejects overlapping bookings; OpenAPI docs are generated from the routes',
   boxes: [
-    { x: 8, y: 90, w: 82, h: 40, lines: ['React app'] },
-    { x: 130, y: 70, w: 150, h: 80, lines: ['Express + TS', 'JWT · Zod', 'advisory lock'], hl: true },
-    { x: 340, y: 24, w: 150, h: 44, lines: ['OpenAPI docs', 'Swagger UI'] },
-    { x: 340, y: 130, w: 150, h: 66, lines: ['PostgreSQL', 'EXCLUDE gist', 'no overlaps'] }
+    { x: 8, y: 8, w: 80, h: 40, lines: ['React app', 'cookie JWT'] },
+    { x: 108, y: 8, w: 120, h: 40, lines: ['Middleware', 'JWT · role check'] },
+    { x: 108, y: 89, w: 120, h: 40, lines: ['Routers', 'Zod validation'], hl: true },
+    { x: 108, y: 170, w: 120, h: 40, lines: ['OpenAPI docs', '/api/docs'] },
+    { x: 252, y: 8, w: 128, h: 40, lines: ['createBooking', 'idempotent + lock'], hl: true },
+    { x: 252, y: 62, w: 128, h: 40, lines: ['availableSlots', 'hours − bookings'] },
+    { x: 252, y: 116, w: 128, h: 40, lines: ['transitionBooking', 'compare-and-set'] },
+    { x: 252, y: 170, w: 128, h: 40, lines: ['Expiry timers', 'every 60 s'] },
+    { x: 412, y: 8, w: 100, h: 202, lines: ['PostgreSQL', 'EXCLUDE gist', 'no overlaps'] }
   ],
-  arrows: [{ d: 'M90 110H128', both: true }, 'M280 95H300V46H338', 'M280 125H300V163H338']
+  arrows: [
+    { d: 'M88 28H106', both: true }, 'M168 48V87', 'M168 129V168',
+    'M228 109H240V28H250', 'M228 109H240V136H250', { d: 'M316 48V60', both: true },
+    'M380 28H410', 'M380 82H410', 'M380 136H410', 'M380 190H410'
+  ]
 });
 
 const AGENTLENS_DIAGRAM = archDiagram({
-  label: 'AgentLens architecture: a LangGraph agent reports through one callback handler into a local SQLite file shown in a React dashboard, and 11 evaluators with a paired bootstrap comparison fail CI on regressions',
+  label: 'AgentLens architecture: a LangGraph agent reports through one callback handler and a bounded-queue writer into a local SQLite file that a read-only FastAPI app serves to a React dashboard; an experiment runner feeds a dataset to the agent, evaluators (with an LLM judge) score each run into SQLite, and a paired bootstrap comparison exits 1 on a regression',
   boxes: [
-    { x: 8, y: 90, w: 86, h: 40, lines: ['LangGraph', 'agent'] },
-    { x: 114, y: 70, w: 176, h: 80, lines: ['Callback handler', 'nodes · LLM · tools', 'latency · tokens · cost'], hl: true },
-    { x: 340, y: 24, w: 150, h: 44, lines: ['SQLite + FastAPI', 'React dashboard'] },
-    { x: 340, y: 130, w: 150, h: 66, lines: ['11 evaluators', 'paired bootstrap', 'exit 1 on drop'] }
+    { x: 8, y: 6, w: 84, h: 40, lines: ['LangGraph', 'agent'] },
+    { x: 116, y: 6, w: 128, h: 40, lines: ['Callback handler', 'span tree'], hl: true },
+    { x: 268, y: 6, w: 104, h: 40, lines: ['SqliteWriter', 'bounded queue'] },
+    { x: 396, y: 6, w: 116, h: 40, lines: ['FastAPI + React', 'GET only'] },
+    { x: 396, y: 70, w: 116, h: 64, lines: ['SQLite', 'spans · results', 'experiments'] },
+    { x: 268, y: 86, w: 104, h: 40, lines: ['Judge model', 'LLM-as-judge'] },
+    { x: 8, y: 166, w: 84, h: 40, lines: ['Dataset', 'JSONL'] },
+    { x: 116, y: 166, w: 128, h: 40, lines: ['agentlens run', '4 at a time'] },
+    { x: 268, y: 166, w: 104, h: 40, lines: ['Evaluators', 'score 0 to 1'] },
+    { x: 396, y: 166, w: 116, h: 40, lines: ['Bootstrap CI', 'exit 1 on drop'], hl: true }
   ],
-  arrows: ['M94 110H112', 'M290 95H314V46H338', 'M290 125H314V163H338']
+  arrows: [
+    'M92 26H114', 'M244 26H266', 'M372 26H384V86H394', 'M454 70V48',
+    'M92 186H114', 'M244 186H266', 'M372 186H384V118H394', { d: 'M320 166V128', both: true },
+    'M454 134V164', { d: 'M140 166V150H60V48', both: true }
+  ],
+  notes: [{ x: 180, y: 74, t: 'live tracing' }, { x: 200, y: 148, t: 'experiments' }]
 });
 
 const FIXCOMPASS_DIAGRAM = archDiagram({
-  label: 'FixCompass architecture: a GitHub issue goes to an agent that explores the code as it was before the fix through read-only tools and names up to 5 files, which are scored against the files the real fix changed and against a keyword search baseline',
+  label: 'FixCompass architecture: merged GitHub pull requests are fetched, filtered, split by date and turned into cases; an agent loop with an LLM and read-only code tools explores a git clone of the code before the fix, then names up to 5 files that are scored by recall against the real fix and a BM25 baseline into run results, while a learner keeps only rules that help on validation cases',
   boxes: [
-    { x: 8, y: 90, w: 86, h: 40, lines: ['GitHub', 'issue'] },
-    { x: 114, y: 70, w: 176, h: 80, lines: ['Agent loop', 'read-only code tools', 'code before the fix'], hl: true },
-    { x: 340, y: 24, w: 150, h: 44, lines: ['Names up to', '5 files'] },
-    { x: 340, y: 130, w: 150, h: 66, lines: ['Scored vs real fix', 'recall at 5', 'BM25 baseline'] }
+    { x: 8, y: 8, w: 80, h: 40, lines: ['GitHub', 'merged PRs'] },
+    { x: 108, y: 8, w: 108, h: 40, lines: ['fetch + filter', 'closes 1 issue'] },
+    { x: 240, y: 8, w: 104, h: 40, lines: ['split by date', 'learn·val·test'] },
+    { x: 368, y: 8, w: 144, h: 40, lines: ['cases.jsonl', 'issue + base commit'] },
+    { x: 8, y: 90, w: 96, h: 40, lines: ['LLM', 'provider API'] },
+    { x: 128, y: 84, w: 136, h: 52, lines: ['Agent loop', 'max 12 steps', 'submit 5 files max'], hl: true },
+    { x: 288, y: 90, w: 108, h: 40, lines: ['Code tools', 'read-only'] },
+    { x: 420, y: 90, w: 92, h: 40, lines: ['git clone', 'pre-fix code'] },
+    { x: 8, y: 164, w: 104, h: 40, lines: ['Learner + rules', 'versioned sets'] },
+    { x: 136, y: 164, w: 128, h: 40, lines: ['Score', 'recall at 5'] },
+    { x: 288, y: 164, w: 108, h: 40, lines: ['BM25 baseline', 'same cases'] },
+    { x: 420, y: 164, w: 92, h: 40, lines: ['Run results', 'per case'] }
   ],
-  arrows: ['M94 110H112', 'M290 95H314V46H338', 'M290 125H314V163H338']
+  arrows: [
+    'M88 28H106', 'M216 28H238', 'M344 28H366', 'M440 48V66H196V82',
+    { d: 'M104 110H126', both: true }, { d: 'M264 110H286', both: true }, { d: 'M396 110H418', both: true },
+    'M200 136V162', 'M288 184H266', 'M200 204V212H466V206',
+    'M136 184H114', 'M60 164V150H150V138'
+  ]
 });
 
 const PROJECTS = [
@@ -231,20 +273,6 @@ const PROJECTS = [
       { label: 'GitHub', href: 'https://github.com/tharunsridhar/fixitbro', icon: 'github' },
       { label: 'Demo Video', href: 'https://github.com/user-attachments/assets/fbc410c8-279d-4cde-8fc5-e45c4dee3a84', icon: 'external' }
     ]
-  },
-  {
-    title: 'PhotoShare API',
-    visual: PHOTOSHARE_DIAGRAM,
-    category: 'Backend',
-    role: ['Team Member', 'Backend Dev'],
-    subtitle: 'Photo & Video Sharing Backend',
-    desc: [
-      'Async FastAPI backend for photo and video sharing, with JWT auth covering register, login, email verification, and password reset',
-      'Media goes to the ImageKit CDN; only the owner of a post can delete it',
-      'API and frontend served from a single process, so no CORS setup is needed'
-    ],
-    tags: ['Python Backend', 'FastAPI', 'Async SQLAlchemy', 'JWT', 'ImageKit'],
-    links: [{ label: 'GitHub (FastAPI version)', href: 'https://github.com/tharunsridhar/photoshare-api/tree/fastapi', icon: 'github' }]
   },
   {
     title: 'Finvoro',
