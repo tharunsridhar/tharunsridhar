@@ -23,9 +23,9 @@
 <meta name="twitter:description" content="2026 CSE graduate in Bengaluru building Python and Node.js backends and LLM apps. 23 merged open-source PRs. Open to backend, AI and full stack roles.">
 <meta name="twitter:image" content="https://tharunsridhar.github.io/tharunsridhar/assets/og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>try{localStorage.removeItem('palette');var p=new URLSearchParams(location.search).get('palette');if(p==='2'||p==='3'||p==='4'||p==='5'||p==='6')document.documentElement.setAttribute('data-palette',p);}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=49">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=52">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tharun Sridhar","alternateName":"Tharun Sridhar Natarajan",
  "url":"https://tharunsridhar.github.io/tharunsridhar/","jobTitle":"Software Engineer",
@@ -38,7 +38,6 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="cursor-glow" id="cursorGlow"></div>
 
 <!-- ===== NAV ===== -->
 <header class="nav" id="nav">
@@ -72,10 +71,6 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="home">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="glow glow-1"></div>
-      <div class="glow glow-2"></div>
-    </div>
     <div class="hero-inner container">
       <div class="hero-text reveal">
         <p class="eyebrow">B.Tech CSE &middot; VIT 2026</p>
@@ -83,7 +78,7 @@
         <p class="hero-role">Software Engineer &middot; Backend &middot; AI/LLM &middot; Full Stack</p>
         <p class="hero-desc">
           I build Python and Node.js backends and LLM features, and I test whether they hold up.
-          23 merged pull requests in other people&rsquo;s projects, including django-guardian and AMD&rsquo;s gaia.
+          <span data-pr-count>23</span> merged pull requests in other people&rsquo;s projects, including django-guardian and AMD&rsquo;s gaia.
         </p>
         <div class="hero-actions">
           <a href="assets/Tharun_Sridhar_Full_Stack_Developer_Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">Resume: Full Stack / Backend</a>
@@ -144,7 +139,7 @@
     <div class="container">
       <p class="section-kicker reveal">02 &middot; Open Source</p>
       <h2 class="section-title reveal">Open source experience</h2>
-      <p class="section-sub reveal">Contributor, Sep 2026 &ndash; Present. 23 pull requests reviewed and merged by maintainers across 10 repositories.</p>
+      <p class="section-sub reveal">Contributor, Sep 2026 &ndash; Present. <span data-pr-count>23</span> pull requests reviewed and merged by maintainers across <span data-repo-count>10</span> repositories.</p>
       <div class="oss-stats" id="ossStats"></div>
       <div class="repo-grid" id="ossGrid">
         <!-- Open source repo cards injected by js/script.js -->
@@ -179,8 +174,8 @@
             reproduced, fixed or caught, and measured.
           </p>
           <p>
-            I also work in other people&rsquo;s codebases. Since September 2026 maintainers have merged 23 of my
-            pull requests across 10 repositories. I use AI coding tools, and I read every change they make,
+            I also work in other people&rsquo;s codebases. Since September 2026 maintainers have merged <span data-pr-count>23</span> of my
+            pull requests across <span data-repo-count>10</span> repositories. I use AI coding tools, and I read every change they make,
             run the tests, and keep only code I can explain.
           </p>
           <div class="about-facts">
@@ -281,6 +276,7 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=26"></script>
+<script src="js/data.js?v=28"></script>
+<script src="js/script.js?v=28"></script>
 </body>
 </html>
