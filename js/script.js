@@ -137,7 +137,7 @@ const MCP_DIAGRAM = archDiagram({
 });
 
 const TRAILMARK_DIAGRAM = archDiagram({
-  label: 'Trailmark architecture: repo, documents, chat and tasks feed an LLM extract step; a code check confirms every quote exists in its source, a second LLM call verifies each claim, rules in code add conflicts and gaps that become questions for the departing member, a lead reviews and approves into PostgreSQL, and the incoming member sees only role-permitted, redacted statements',
+  label: 'Trailmark architecture: repo, documents, chat and tasks feed an LLM extract step; a code check confirms every quote exists in its source, a second LLM call verifies each claim, rules in code add conflicts and gaps, a lead reviews and approves into PostgreSQL, and the incoming member sees only role-permitted, redacted statements',
   boxes: [
     { x: 8, y: 17, w: 64, h: 30, lines: ['Repo'] },
     { x: 8, y: 63, w: 64, h: 30, lines: ['Docs'] },
@@ -146,7 +146,7 @@ const TRAILMARK_DIAGRAM = archDiagram({
     { x: 104, y: 12, w: 116, h: 40, lines: ['Extract', 'claims + quotes'] },
     { x: 244, y: 12, w: 108, h: 40, lines: ['Quote check', 'done in code'] },
     { x: 376, y: 12, w: 136, h: 40, lines: ['Claim verifier', '2nd LLM call'], hl: true },
-    { x: 376, y: 88, w: 136, h: 40, lines: ['Rules in code', 'gaps · questions'] },
+    { x: 376, y: 88, w: 136, h: 40, lines: ['Rules in code', 'conflicts · gaps'] },
     { x: 228, y: 88, w: 124, h: 40, lines: ['Lead review', 'approve + version'] },
     { x: 104, y: 88, w: 104, h: 40, lines: ['PostgreSQL', 'versions · roles'] },
     { x: 104, y: 164, w: 116, h: 40, lines: ['Role access', 'per source piece'] },
