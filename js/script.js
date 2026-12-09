@@ -23,7 +23,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 40);
 
-    let currentIndex = 0;
+    let currentIndex = -1;
     sections.forEach((sec, i) => {
       if (sec && sec.getBoundingClientRect().top <= 120) currentIndex = i;
     });
@@ -36,12 +36,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
   menuToggle.addEventListener('click', () => {
-    menuToggle.classList.toggle('open');
-    navLinks.classList.toggle('open');
+    const open = navLinks.classList.toggle('open');
+    menuToggle.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
   });
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     menuToggle.classList.remove('open');
     navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
   }));
 })();
 
@@ -94,40 +96,18 @@ function archDiagram({ label, boxes, arrows, notes = [] }) {
 }
 
 const INVENTRA_DIAGRAM = archDiagram({
-  label: 'Inventra architecture: client to AWS load balancer to Django and DRF, backed by PostgreSQL and Redis, with a Celery worker and Beat schedule consuming jobs from Redis',
+  label: 'Inventra architecture: React client to Django and DRF, backed by PostgreSQL and Redis, with a Celery worker and Beat schedule consuming jobs from Redis',
   boxes: [
-    { x: 8, y: 90, w: 72, h: 40, lines: ['Client'] },
-    { x: 100, y: 90, w: 76, h: 40, lines: ['AWS ALB'] },
-    { x: 196, y: 75, w: 116, h: 70, lines: ['Django + DRF', 'JWT · RBAC'], hl: true },
+    { x: 8, y: 90, w: 100, h: 40, lines: ['React client'] },
+    { x: 160, y: 75, w: 140, h: 70, lines: ['Django + DRF', 'JWT · RBAC'], hl: true },
     { x: 352, y: 14, w: 110, h: 44, lines: ['PostgreSQL', 'stock ledger'] },
     { x: 352, y: 88, w: 110, h: 44, lines: ['Redis', 'cache + broker'] },
     { x: 352, y: 162, w: 110, h: 44, lines: ['Celery worker', '+ Beat schedule'] }
   ],
-  arrows: ['M80 110H98', 'M176 110H194', 'M312 100H332V36H350', 'M312 110H350', 'M407 132V160', 'M462 184H492V36H464']
+  arrows: ['M108 110H158', 'M300 100H326V36H350', 'M300 110H350', 'M407 132V160', 'M462 184H492V36H464']
 });
 
-const FINVORO_DIAGRAM = archDiagram({
-  label: 'Finvoro architecture: client to a versioned Django REST Framework API with JWT, backed by PostgreSQL, with generated Swagger and ReDoc docs',
-  boxes: [
-    { x: 8, y: 90, w: 82, h: 40, lines: ['Client'] },
-    { x: 130, y: 70, w: 150, h: 80, lines: ['Django REST', 'JWT · /api/v1/', 'per-user ownership'], hl: true },
-    { x: 340, y: 24, w: 150, h: 44, lines: ['Swagger / ReDoc', 'drf-spectacular'] },
-    { x: 340, y: 152, w: 150, h: 44, lines: ['PostgreSQL', 'live balances'] }
-  ],
-  arrows: [{ d: 'M90 110H128', both: true }, 'M280 95H300V46H338', 'M280 125H300V174H338']
-});
 
-const MCP_DIAGRAM = archDiagram({
-  label: 'MCP Agent Toolkit architecture: a FastAPI agent loop backed by a Groq model talks over an MCP ClientSession on stdio to a separate FastMCP server process, which stores data in SQLite',
-  boxes: [
-    { x: 40, y: 12, w: 110, h: 44, lines: ['Groq LLM', 'tool calling'] },
-    { x: 8, y: 72, w: 174, h: 80, lines: ['FastAPI agent loop', 'MCP ClientSession', 'discovers tools live'], hl: true },
-    { x: 338, y: 72, w: 174, h: 80, lines: ['FastMCP server', 'Tools · Resources', 'Prompt · own process'] },
-    { x: 368, y: 172, w: 114, h: 40, lines: ['SQLite', 'toolkit.db'] }
-  ],
-  arrows: [{ d: 'M95 72V58', both: true }, { d: 'M182 112H336', both: true }, 'M425 152V170'],
-  notes: [{ x: 259, y: 104, t: 'stdio' }]
-});
 
 const TRAILMARK_DIAGRAM = archDiagram({
   label: 'Trailmark architecture: authorised sources (repo export, documents, chat, tasks) feed a FastAPI pipeline where an LLM must quote its sources and a second call checks each claim, then a lead reviews and approves, and the incoming member sees a redacted, permission-filtered handover stored in PostgreSQL',
@@ -140,29 +120,7 @@ const TRAILMARK_DIAGRAM = archDiagram({
   arrows: ['M112 100H138', 'M300 88H320V46H338', 'M300 112H320V163H338']
 });
 
-const TASK_AGENT_DIAGRAM = archDiagram({
-  label: 'Task Manager Agent architecture: client to FastAPI to a LangGraph agent that calls a Groq model and task tools backed by SQLite, pausing for human confirmation before deletes, with state saved by a SQLite checkpointer',
-  boxes: [
-    { x: 8, y: 90, w: 72, h: 40, lines: ['Client'] },
-    { x: 100, y: 90, w: 76, h: 40, lines: ['FastAPI'] },
-    { x: 196, y: 70, w: 126, h: 80, lines: ['LangGraph agent', 'interrupt() gate', 'on delete'], hl: true },
-    { x: 362, y: 14, w: 130, h: 44, lines: ['Groq LLM', 'tool calling'] },
-    { x: 362, y: 88, w: 130, h: 44, lines: ['5 task tools', 'tasks.db (sqlite3)'] },
-    { x: 362, y: 162, w: 130, h: 44, lines: ['SqliteSaver', 'checkpoints.db'] }
-  ],
-  arrows: ['M80 110H98', 'M176 110H194', { d: 'M322 92H342V36H360', both: true }, { d: 'M322 110H360', both: true }, 'M322 128H342V184H360']
-});
 
-const PHOTOSHARE_DIAGRAM = archDiagram({
-  label: 'PhotoShare API architecture: client to a single async FastAPI process with JWT auth and ownership checks, backed by a SQLAlchemy database and the ImageKit CDN for media',
-  boxes: [
-    { x: 8, y: 90, w: 82, h: 40, lines: ['Client'] },
-    { x: 130, y: 70, w: 150, h: 80, lines: ['FastAPI (async)', 'JWT · fastapi-users', 'owner-only delete'], hl: true },
-    { x: 340, y: 40, w: 150, h: 44, lines: ['ImageKit CDN', 'photos + video'] },
-    { x: 340, y: 136, w: 150, h: 44, lines: ['SQLAlchemy', 'UUID-keyed posts'] }
-  ],
-  arrows: [{ d: 'M90 110H128', both: true }, 'M280 95H300V62H338', 'M280 125H300V158H338']
-});
 
 const MRFIX_DIAGRAM = archDiagram({
   label: 'FixItBro architecture: React client to an Express and TypeScript API with JWT cookies and per-provider advisory locks, backed by PostgreSQL where an exclusion constraint rejects overlapping bookings',
@@ -200,16 +158,18 @@ const FIXCOMPASS_DIAGRAM = archDiagram({
 const PROJECTS = [
   {
     title: 'Inventra',
+    team: 'Team of 2 · Lead',
+    shot: 'assets/projects/inventra.webp',
+    alt: 'Inventra dashboard showing product, supplier, user and sales order counts',
     visual: INVENTRA_DIAGRAM,
     category: 'Backend',
-    role: 'Backend Dev',
     subtitle: 'Role-Based Inventory Management System',
     desc: [
-      'Role-based inventory system (Admin / Manager / Employee) with JWT auth and an append-only stock ledger for a fully auditable history',
-      'Row-level locking fixed a race condition found in Locust load tests: at 40 concurrent users, 138 to 195 stock updates per 20-second run were silently lost without it, zero with it',
-      'Redis-cached reports cut 9 queries to 1; Celery handles invoices, low-stock alerts, and nightly reconciliation; runs with one docker compose up'
+      'Problem: concurrent sales silently corrupted stock. Locust runs at 40 users lost 138-195 updates every 20 seconds with zero HTTP errors',
+      'Row-level locking brought lost updates to zero; an append-only ledger and idempotent completion block double-applied changes',
+      'My part: Django REST API, JWT role-based access, Redis report caching (up to 9 queries down to 1), Celery jobs'
     ],
-    tags: ['Python Backend', 'Django', 'DRF', 'PostgreSQL', 'Redis', 'Celery', 'JWT'],
+    tags: ['Django', 'DRF', 'PostgreSQL', 'Redis', 'Celery', 'JWT'],
     links: [
       { label: 'GitHub', href: 'https://github.com/tharunsridhar/Inventra', icon: 'github' },
       { label: 'Demo Video', href: 'https://github.com/user-attachments/assets/b662dbb1-729b-4d87-910e-d0a41ebe60e7', icon: 'external' }
@@ -217,124 +177,77 @@ const PROJECTS = [
   },
   {
     title: 'FixItBro',
+    shot: 'assets/projects/fixitbro.webp',
+    alt: 'FixItBro booking page rejecting a second booking for an already taken time slot',
     visual: MRFIX_DIAGRAM,
     category: 'Backend',
-    role: 'Backend Dev',
     subtitle: 'Local Services Booking Platform',
     desc: [
-      'Local services booking platform with Customer / Provider / Admin roles and a booking state machine',
-      'Double-booking prevented at three layers, down to a PostgreSQL exclusion constraint; load tests of 20, 50 and 100 simultaneous requests for one slot always produce exactly one booking',
-      '100 automated tests, OpenAPI docs, and CI with lint and typecheck'
+      'Problem: two customers booking the same slot. Prevented by a server recheck, a per-provider advisory lock and a PostgreSQL exclusion constraint',
+      '100 simultaneous requests for one slot gave exactly one booking, with zero overlaps across 56 load-test runs',
+      'Node.js, Express and TypeScript API with a React front end for three roles; 105 tests, OpenAPI docs, CI'
     ],
-    tags: ['Backend', 'Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'React'],
+    tags: ['Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'React'],
     links: [
       { label: 'GitHub', href: 'https://github.com/tharunsridhar/fixitbro', icon: 'github' },
       { label: 'Demo Video', href: 'https://github.com/user-attachments/assets/fbc410c8-279d-4cde-8fc5-e45c4dee3a84', icon: 'external' }
     ]
   },
   {
-    title: 'PhotoShare API',
-    visual: PHOTOSHARE_DIAGRAM,
-    category: 'Backend',
-    role: ['Team Member', 'Backend Dev'],
-    subtitle: 'Photo & Video Sharing Backend',
-    desc: [
-      'Async FastAPI backend for photo and video sharing, with JWT auth covering register, login, email verification, and password reset',
-      'Media goes to the ImageKit CDN; only the owner of a post can delete it',
-      'API and frontend served from a single process, so no CORS setup is needed'
-    ],
-    tags: ['Python Backend', 'FastAPI', 'Async SQLAlchemy', 'JWT', 'ImageKit'],
-    links: [{ label: 'GitHub (FastAPI version)', href: 'https://github.com/tharunsridhar/photoshare-api/tree/fastapi', icon: 'github' }]
-  },
-  {
-    title: 'Finvoro',
-    visual: FINVORO_DIAGRAM,
-    category: 'Backend',
-    role: 'Backend Dev',
-    subtitle: 'Personal Finance Management API',
-    desc: [
-      'Django REST Framework API for multi-account tracking, categorized transactions, monthly budgets, and spending reports',
-      'JWT auth with per-user data isolation on every endpoint; balances and budget figures computed live, never stored stale',
-      'Versioned API with Swagger/ReDoc docs and a pytest suite'
-    ],
-    tags: ['Python Backend', 'Django', 'DRF', 'PostgreSQL', 'JWT', 'pytest'],
-    links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/finvoro-finance', icon: 'github' }]
-  },
-  {
     title: 'Trailmark',
+    team: 'Team of 2 · Lead',
+    shot: 'assets/projects/trailmark.webp',
+    alt: 'Trailmark review screen listing handover statements, each linked to its source evidence, with source conflicts flagged',
     visual: TRAILMARK_DIAGRAM,
     category: 'AI Engineering',
-    role: ['Team Member', 'AI Dev', 'Backend Dev'],
     subtitle: 'Evidence-Linked Knowledge Handover',
     desc: [
-      'When someone leaves a project, it reads authorised sources, finds gaps, asks the leaver targeted questions, and gives the incoming member a lead-approved handover where every statement links to its source',
-      'The LLM must quote sources word for word or the claim is discarded; a separate verifier call decides what counts as verified, and missing or conflicting facts are shown, never filled in',
-      'Role-based access enforced in the backend: summaries inherit their sources’ restrictions and emails, phone numbers and secrets are redacted; 197 backend tests pass on SQLite and PostgreSQL, and the app is live on Vercel'
+      'Problem: when someone leaves a project, what they knew leaves with them. Trailmark builds a reviewed handover in which every statement links to its source',
+      'The LLM must quote a source word for word or the claim is dropped; a second model call verifies it (96.4% of 110 claims matched their source in one synthetic benchmark run)',
+      'My part: AI pipeline, FastAPI backend, role-based access and redaction, Docker. 197 backend tests on SQLite and PostgreSQL. Teammate built the frontend'
     ],
-    tags: ['AI Dev', 'FastAPI', 'LLM Pipeline', 'PostgreSQL', 'Next.js', 'Docker', 'Pytest'],
+    tags: ['FastAPI', 'LLM Pipeline', 'PostgreSQL', 'Next.js', 'Docker', 'pytest'],
+    note: 'No sign-up: pick a role on the first screen. First load can take about 45 s (free hosting).',
     links: [
       { label: 'GitHub', href: 'https://github.com/tharunsridhar/Trailmark', icon: 'github' },
-      { label: 'Live Demo', href: 'https://trailmark-seven.vercel.app/', icon: 'external' }
+      { label: 'Live Demo', href: 'https://trailmark-seven.vercel.app/', icon: 'external' },
+      { label: 'Demo Video', href: 'https://github.com/user-attachments/assets/5552cd44-3b1b-4dc4-938c-a0edf2d2e217', icon: 'external' }
     ]
   },
   {
     title: 'AgentLens',
+    shot: 'assets/projects/agentlens.webp',
+    alt: 'AgentLens failed run showing why it failed, the input, output and expected values, and the trace',
     visual: AGENTLENS_DIAGRAM,
     category: 'AI Engineering',
-    role: ['AI Dev', 'Backend Dev'],
     subtitle: 'Tracing and Evaluation for LangGraph Agents',
     desc: [
-      'One callback handler records every node, model call, tool call and error with latency, tokens and cost, shown in a React dashboard; everything stays in one local SQLite file',
-      '11 evaluators and a paired bootstrap comparison fail CI on regressions: in 20 repeats it never failed identical agents and caught every 10-point drop (scripted model, 30 cases)',
-      'Median tracing overhead 1.2% on 200 ms model calls; 353 tests with 96% coverage in CI'
+      'Problem: you cannot tell whether a new version of an agent is worse. AgentLens traces LangGraph runs, scores them with 11 evaluators and fails CI on a regression',
+      'On a scripted model it caught 422 of 422 injected faults with 0 false alarms in 298 clean checks; median tracing overhead 0.9-1.2% on 200 ms model calls',
+      '353 tests, 96% coverage in CI. Limit: the LLM judge is not yet calibrated against human labels'
     ],
-    tags: ['AI Dev', 'LangGraph', 'FastAPI', 'SQLite', 'React', 'Pytest'],
-    links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/agentlens', icon: 'github' }]
+    tags: ['LangGraph', 'FastAPI', 'SQLite', 'React', 'pytest'],
+    links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/agentlens', icon: 'github' },
+      { label: 'Demo Video', href: 'https://github.com/tharunsridhar/agentlens/blob/main/docs/demo/agentlens-demo.mp4', icon: 'external' }
+    ]
   },
   {
     title: 'FixCompass',
+    shot: 'assets/projects/fixcompass.webp',
+    alt: 'FixCompass saved run on a django-guardian issue listing suggested files and a recall score',
     visual: FIXCOMPASS_DIAGRAM,
     category: 'AI Engineering',
-    role: ['AI Dev', 'Backend Dev'],
     subtitle: 'Names the Files an Issue Is Likely to Touch',
     desc: [
-      'Command line tool that reads a GitHub issue and names up to 5 files likely to need changes; the agent explores the code as it was before the fix through read-only tools',
-      'Builds test cases from merged pull requests that close one issue and scores answers against the files the fix changed; test files, documents and lock files never count',
-      'Measured against a keyword search baseline: on 5 cases the agent scored 0.27 against 0.26, too few to say which is better; 538 tests pass with a fake model and saved replies'
+      'Command line agent that reads a GitHub issue and names up to 5 files likely to need changes, using read-only tools on the pre-fix code',
+      'Built an evaluation harness that turns merged pull requests into test cases (395 qualifying from amd/gaia) and scores the agent against a BM25 baseline',
+      'Current result: level with BM25 on a small sample, so improvement is ongoing. 538 tests, 97% coverage in CI'
     ],
-    tags: ['AI Dev', 'Python', 'LLM Agent', 'Evaluation', 'Pytest'],
+    tags: ['Python', 'LLM Agent', 'Evaluation', 'pytest'],
     links: [
       { label: 'GitHub', href: 'https://github.com/tharunsridhar/fixcompass', icon: 'github' },
       { label: 'Demo Video', href: 'https://github.com/tharunsridhar/fixcompass/releases/download/v0.1.0/fixcompass-open-issue.mp4', icon: 'external' }
     ]
-  },
-  {
-    title: 'MCP Agent Toolkit',
-    visual: MCP_DIAGRAM,
-    category: 'AI Engineering',
-    role: 'AI Dev',
-    subtitle: 'Model Context Protocol Server & Agent, Built from Scratch',
-    desc: [
-      'Real FastMCP server (Tools, Resources, Prompt) running as its own process; the agent reaches it only through an MCP client session over stdio',
-      'UI shows live discovery results and a per-turn call trace of actual protocol traffic, not a simulation',
-      'Swapping in any third-party MCP server needs no change to the agent loop; tests drive the real server with no API key'
-    ],
-    tags: ['AI Dev', 'MCP', 'FastMCP', 'Groq', 'FastAPI', 'Pytest'],
-    links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/mcp-agent-toolkit', icon: 'github' }]
-  },
-  {
-    title: 'Task Manager Agent',
-    visual: TASK_AGENT_DIAGRAM,
-    category: 'AI Engineering',
-    role: ['Team Lead', 'AI Dev'],
-    subtitle: 'LangGraph Tool-Calling Agent with Human-in-the-Loop Safety',
-    desc: [
-      'LangGraph agent that manages tasks and pauses for human confirmation before any delete (interrupt / resume)',
-      'Conversation state persisted in a SQLite checkpointer, so context survives a page refresh',
-      'Tests run the real graph, tools, and interrupt flow with a scripted fake model, no API key; UI includes a raw request/response inspector'
-    ],
-    tags: ['AI Dev', 'LangGraph', 'FastAPI', 'SQLite', 'Groq', 'Pytest'],
-    links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/langgraph-task-manager-agent', icon: 'github' }]
   }
 ];
 
@@ -343,12 +256,8 @@ const ICONS = {
   external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>'
 };
 
-const ROLE_FULL_NAME = { 'Backend Dev': 'Backend Engineer', 'AI Dev': 'AI Developer', 'Team Lead': 'Team Lead', 'Team Member': 'Team Member' };
-
 function roleBadges(p) {
-  if (!p.role) return '';
-  const roles = Array.isArray(p.role) ? p.role : [p.role];
-  return `<div class="project-roles">${roles.map(r => `<span class="role-badge">${ROLE_FULL_NAME[r] || r}</span>`).join('')}</div>`;
+  return p.team ? `<div class="project-roles"><span class="role-badge">${p.team}</span></div>` : '';
 }
 
 function projectCard(p, i) {
@@ -360,7 +269,8 @@ function projectCard(p, i) {
           ${roleBadges(p)}
         </div>
       </div>
-      ${p.visual ? `<div class="project-visual">${p.visual}</div>` : ''}
+      ${p.shot ? `<img class="project-shot" src="${p.shot}" alt="${p.alt}" loading="lazy" width="960" height="600">` : ''}
+      ${p.visual ? `<details class="project-arch"><summary>Architecture</summary><div class="project-visual">${p.visual}</div></details>` : ''}
       <p class="project-desc" style="font-weight:600;color:var(--text-muted);margin-bottom:0.6rem;flex-grow:0;">${p.subtitle}</p>
       <div class="project-desc">
         <ul>${p.desc.map(d => `<li>${d}</li>`).join('')}</ul>
@@ -369,111 +279,17 @@ function projectCard(p, i) {
       <div class="project-links">
         ${p.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${ICONS[l.icon]}${l.label}</a>`).join('')}
       </div>
+      ${p.note ? `<p class="project-note">${p.note}</p>` : ''}
     </article>`;
 }
 
 function renderProjects() {
-  const order = ['Trailmark', 'Inventra', 'FixItBro', 'AgentLens', 'FixCompass'];
+  const order = ['Trailmark', 'AgentLens', 'FixItBro', 'Inventra', 'FixCompass'];
   const rank = t => { const i = order.indexOf(t); return i < 0 ? order.length : i; };
   const sorted = [...PROJECTS].sort((a, b) => rank(a.title) - rank(b.title));
   document.getElementById('projectsGrid').innerHTML = sorted.map(projectCard).join('');
-  document.querySelectorAll('.project-visual svg').forEach(initDraggableDiagram);
 }
 
-/* Drag any box in an architecture diagram: it stays inside the frame, the arrows follow it
-   as straight ropes, and on release it springs back like rubber. */
-function initDraggableDiagram(svg) {
-  const NS = 'http://www.w3.org/2000/svg';
-  const W = 520, H = 220, PAD = 4;
-  const rects = [...svg.querySelectorAll('rect[data-b]')];
-  const boxes = rects.map(r => {
-    const i = r.dataset.b;
-    return {
-      x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height'),
-      els: [r, ...svg.querySelectorAll(`text[data-b="${i}"]`)], dx: 0, dy: 0, vx: 0, vy: 0
-    };
-  });
-  const near = (px, py) => {
-    let best = -1, bd = 1e9;
-    boxes.forEach((b, i) => {
-      const ex = Math.max(b.x - px, 0, px - (b.x + b.w)), ey = Math.max(b.y - py, 0, py - (b.y + b.h));
-      const d = Math.hypot(ex, ey);
-      if (d < bd) { bd = d; best = i; }
-    });
-    return best;
-  };
-  const endpoints = d => {
-    const pts = []; let x = 0, y = 0;
-    for (const m of d.matchAll(/([MHVL])\s*(-?[\d.]+)(?:[\s,]+(-?[\d.]+))?/g)) {
-      if (m[1] === 'H') x = +m[2]; else if (m[1] === 'V') y = +m[2]; else { x = +m[2]; y = +m[3]; }
-      pts.push([x, y]);
-    }
-    return [pts[0], pts[pts.length - 1]];
-  };
-  const links = [...svg.querySelectorAll('g > path')].filter(p => p.hasAttribute('marker-end')).map(p => {
-    const d = p.getAttribute('d'), [a, b] = endpoints(d);
-    return { p, d, a: near(a[0], a[1]), b: near(b[0], b[1]) };
-  });
-  const clip = (b, tx, ty) => {
-    const cx = b.x + b.dx + b.w / 2, cy = b.y + b.dy + b.h / 2, vx = tx - cx, vy = ty - cy;
-    const t = Math.min(vx ? (b.w / 2) / Math.abs(vx) : 1e9, vy ? (b.h / 2) / Math.abs(vy) : 1e9);
-    return [cx + vx * t, cy + vy * t];
-  };
-  const draw = () => {
-    boxes.forEach(b => b.els.forEach(e => e.setAttribute('transform', `translate(${b.dx.toFixed(2)} ${b.dy.toFixed(2)})`)));
-    links.forEach(l => {
-      const A = boxes[l.a], B = boxes[l.b];
-      if (Math.abs(A.dx) + Math.abs(A.dy) + Math.abs(B.dx) + Math.abs(B.dy) < 0.4) { l.p.setAttribute('d', l.d); return; }
-      const ac = [A.x + A.dx + A.w / 2, A.y + A.dy + A.h / 2], bc = [B.x + B.dx + B.w / 2, B.y + B.dy + B.h / 2];
-      const s = clip(A, bc[0], bc[1]), e = clip(B, ac[0], ac[1]);
-      l.p.setAttribute('d', `M${s[0].toFixed(1)} ${s[1].toFixed(1)}L${e[0].toFixed(1)} ${e[1].toFixed(1)}`);
-    });
-  };
-  const toSvg = ev => {
-    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
-    return pt.matrixTransform(svg.getScreenCTM().inverse());
-  };
-  let active = null, grab = null, raf = 0;
-  const spring = () => {
-    let moving = false;
-    boxes.forEach(b => {
-      if (b === active) return;
-      b.vx = (b.vx - b.dx * 0.16) * 0.8; b.vy = (b.vy - b.dy * 0.16) * 0.8;
-      b.dx += b.vx; b.dy += b.vy;
-      if (Math.abs(b.dx) + Math.abs(b.dy) + Math.abs(b.vx) + Math.abs(b.vy) < 0.05) { b.dx = b.dy = b.vx = b.vy = 0; } else moving = true;
-    });
-    draw();
-    raf = moving || active ? requestAnimationFrame(spring) : 0;
-  };
-  rects.forEach((r, i) => {
-    boxes[i].els.forEach(el => {
-      el.setAttribute('data-drag', '');
-      el.addEventListener('pointerdown', ev => {
-        active = boxes[i]; const p = toSvg(ev);
-        grab = [p.x - active.dx, p.y - active.dy];
-        active.vx = active.vy = 0;
-        el.setPointerCapture(ev.pointerId);
-        svg.classList.add('dragging');
-        if (!raf) raf = requestAnimationFrame(spring);
-        ev.preventDefault();
-      });
-      el.addEventListener('pointermove', ev => {
-        if (active !== boxes[i]) return;
-        const p = toSvg(ev), b = active;
-        b.dx = Math.min(Math.max(p.x - grab[0], PAD - b.x), W - PAD - b.w - b.x);
-        b.dy = Math.min(Math.max(p.y - grab[1], PAD - b.y), H - PAD - b.h - b.y);
-        draw();
-      });
-      const release = () => {
-        if (active !== boxes[i]) return;
-        active = null; svg.classList.remove('dragging');
-        if (!raf) raf = requestAnimationFrame(spring);
-      };
-      el.addEventListener('pointerup', release);
-      el.addEventListener('pointercancel', release);
-    });
-  });
-}
 renderProjects();
 
 /* ============================================================
@@ -486,12 +302,13 @@ const HACKERRANK_BADGES = [
   { name: 'SQL', stars: 5 }
 ];
 
-const LEETCODE_STATS = { totalSolved: '300+' };
+const LEETCODE_STATS = { totalSolved: '360+', split: '200+ Medium · 65+ Hard' };
 
 function renderLeetcodeStats(stats) {
   return `
     <div class="leetcode-solved-num">${stats.totalSolved}</div>
-    <div class="leetcode-solved-label">Problems Solved</div>`;
+    <div class="leetcode-solved-label">Problems Solved</div>
+    <div class="leetcode-solved-label">${stats.split}</div>`;
 }
 
 function renderAccomplishments() {
@@ -505,7 +322,7 @@ function renderAccomplishments() {
         ${HACKERRANK_BADGES.map(b => `<span class="badge-chip">${b.name} <span class="stars">${'&#9733;'.repeat(b.stars)}</span></span>`).join('')}
       </div>
       <div class="leetcode-stats hr-cert-panel">
-        <div class="leetcode-solved-num hr-cert-title">Certified Software Engineer</div>      </div>
+        <a class="leetcode-solved-num hr-cert-title" href="https://www.hackerrank.com/certificates/2b5d53044c49" target="_blank" rel="noopener">HackerRank Software Engineer certificate &#8599;</a>      </div>
       <a class="btn btn-ghost btn-sm" href="https://www.hackerrank.com/profile/tharunsridhar" target="_blank" rel="noopener">Profile</a>
     </div>
     <div class="accomplish-card leetcode-card reveal">
@@ -650,87 +467,41 @@ function renderPrPopup() {
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   dlg.addEventListener('close', () => document.documentElement.classList.remove('pr-pop-open'));
   document.getElementById('ossGrid').innerHTML = `
-    <button type="button" class="pr-pop-btn" id="prPopBtn" aria-label="Show all ${total} merged pull requests">Info</button>`;
+    <button type="button" class="pr-pop-btn" id="prPopBtn">See all ${total} merged pull requests</button>`;
   document.getElementById('prPopBtn').addEventListener('click', () => {
     document.documentElement.classList.add('pr-pop-open');
     dlg.showModal();
   });
 }
-function renderOssStats() {
-  const all = OSS_CONTRIBUTIONS.flatMap(c => c.prs.map(p => ({ ...p, repo: c.repo })));
-  const merged = all.filter(p => p.status !== 'review');
-  const review = all.filter(p => p.status === 'review');
-  // PRs opened and waiting for a maintainer reply. Kept as a plain count (no per-PR links); update when it changes.
-  const WAITING_PRS = 2;
-  const waiting = review.length + WAITING_PRS;
-  const totalPRs = merged.length + waiting;
-  const mergedDeg = totalPRs ? merged.length / totalPRs * 360 : 0;
-  const statusStops = waiting ? `var(--accent) 0deg ${mergedDeg}deg, #f59e0b ${mergedDeg}deg 360deg` : 'var(--accent) 0deg 360deg';
-  const TYPE_OF = {
-    'django-guardian/django-guardian#1030': 'fix',
-    'drkrillo/good-first-issues#167': 'fix', 'drkrillo/good-first-issues#170': 'fix', 'drkrillo/good-first-issues#172': 'ci',
-    'Ayorinha/ayorai-vision-intelligence#23': 'tests', 'Ayorinha/ayorai-vision-intelligence#24': 'docs', 'Ayorinha/ayorai-vision-intelligence#26': 'ci',
-    'amd/gaia#6933': 'docs', 'amd/gaia#7001': 'docs', 'amd/gaia#6978': 'fix',
-    'AnjalLLL/voxwire#19': 'refactor', 'NexyPy/nexy#351': 'feature',
-    'AnjalLLL/voxwire#24': 'fix', 'AnjalLLL/voxwire#25': 'feature', 'AnjalLLL/voxwire#26': 'feature',
-    'AnjalLLL/voxwire#27': 'feature', 'AnjalLLL/voxwire#28': 'fix',
-    'amd/gaia#8541': 'tests',
-    'Cygnux-Labs/Tracekit#1046': 'fix', 'antiv/mate#385': 'feature',
-    'chunkhound/chunkhound#530': 'fix', 'chunkhound/chunkhound#558': 'docs',
-    'semantica-agi/semantica#2265': 'fix'
-  };
-  const TYPE_LABEL = { fix: 'Bug fixes', feature: 'Features', docs: 'Docs', ci: 'CI', tests: 'Tests', refactor: 'Refactor' };
-  const typeCounts = Object.keys(TYPE_LABEL).map(t => ({ t, n: merged.filter(p => TYPE_OF[p.repo + '#' + p.number] === t).length })).filter(x => x.n);
-  let acc = 0;
-  const donutStops = typeCounts.map(x => { const a0 = acc / merged.length * 360; acc += x.n; return `var(--t-${x.t}) ${a0}deg ${acc / merged.length * 360}deg`; }).join(', ');
-  document.getElementById('ossStats').innerHTML = `
-    <div class="oss-hero oss-box reveal">
-      <div class="oss-hero-top">
-        <div class="type-donut" style="background:conic-gradient(${donutStops})" role="img" aria-label="${merged.length} merged pull requests by type of work">
-          <div class="type-donut-c"><span class="oss-hero-num" data-count="${merged.length}">${merged.length}</span><small>merged</small></div>
-        </div>
-        <div class="type-legend">
-          <span class="oss-hero-label">Merged upstream, by type</span>
-          ${typeCounts.map(t => `<span class="type-item"><i style="background:var(--t-${t.t})"></i>${TYPE_LABEL[t.t]} <b>${t.n}</b></span>`).join('')}
-        </div>
-      </div>
-    </div>
-    <div class="oss-hero oss-box oss-box-dots reveal">
-      <div class="oss-hero-top">
-        <div class="type-donut" style="background:conic-gradient(${statusStops})" role="img" aria-label="${merged.length} merged, ${waiting} waiting for reply, out of ${totalPRs} pull requests">
-          <div class="type-donut-c"><span class="oss-hero-num">${totalPRs}</span><small>total PRs</small></div>
-        </div>
-        <div class="type-legend">
-          <span class="oss-hero-label">Pull request status</span>
-          <span class="type-item"><i style="background:var(--accent)"></i>Merged <b>${merged.length}</b></span>
-          <span class="type-item"><i class="wait"></i>Waiting for reply <b>${waiting}</b></span>
-        </div>
-      </div>
-    </div>`;
+const OSS_FEATURED = [
+  ['django-guardian/django-guardian', 1030], ['amd/gaia', 6978], ['semantica-agi/semantica', 2265],
+  ['chunkhound/chunkhound', 530], ['antiv/mate', 385], ['Cygnux-Labs/Tracekit', 1046]
+];
+
+function renderOssFeatured() {
+  const items = OSS_FEATURED.map(([repo, n]) => {
+    const pr = OSS_CONTRIBUTIONS.find(c => c.repo === repo).prs.find(p => p.number === n);
+    return `<li class="oss-row"><a href="${pr.url}" target="_blank" rel="noopener">
+      <span class="oss-repo">${repo}</span><span class="oss-title">${pr.title}</span><span class="oss-num">#${n}</span></a></li>`;
+  }).join('');
+  document.getElementById('ossStats').innerHTML = `<ul class="oss-list">${items}</ul>`;
+}
+
+function renderHeroProof() {
+  const total = OSS_CONTRIBUTIONS.reduce((n, c) => n + c.prs.length, 0);
   const star = '&#9733;';
-  document.getElementById('heroProof').innerHTML = [
-    [merged.length, 'merged PRs'], ['5' + star, 'HackerRank'], ['300+', 'LeetCode']
-  ].map(([n, l]) => `<a class="proof-item" href="#open-source"><strong>${n}</strong><span>${l}</span></a>`).join('');
-  const run = el => {
-    const end = +el.dataset.count; const t0 = performance.now();
-    setTimeout(() => { el.textContent = end; }, 1300);
-    const tick = now => {
-      const k = Math.min((now - t0) / 1100, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const nums = document.querySelectorAll('#ossStats [data-count]');
-  if (!('IntersectionObserver' in window)) { nums.forEach(n => n.textContent = n.dataset.count); return; }
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
-  }), { threshold: 0.6 });
-  nums.forEach(n => io.observe(n));
+  const proof = [
+    [total, 'merged PRs', '#open-source'],
+    ['5' + star, 'HackerRank', 'https://www.hackerrank.com/profile/tharunsridhar'],
+    ['360+', 'LeetCode', 'https://leetcode.com/u/Tharunsridhar/']
+  ];
+  document.getElementById('heroProof').innerHTML = proof.map(([n, l, h]) =>
+    `<a class="proof-item" href="${h}"${h[0] === '#' ? '' : ' target="_blank" rel="noopener"'}><strong>${n}</strong><span>${l}</span></a>`).join('');
 }
 
 function renderOssContributions() {
-  renderOssStats();
+  renderOssFeatured();
+  renderHeroProof();
   renderPrPopup();
   window.dispatchEvent(new Event('content-injected'));
 }
@@ -742,165 +513,17 @@ renderOssContributions();
 const CERT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
 const COURSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>';
 
-const CERT_GROUPS = [
-  {
-    title: 'AWS Solutions Architect Associate (SAA-C03) Specialization',
-    icon: CERT_ICON,
-    collapsible: true,
-    issuer: 'Packt · Coursera',
-    dateRange: 'Jul 2026',
-    mainItem: { shortName: 'AWS Solutions Architect Associate (SAA-C03) Specialization', date: 'Jul 2026', link: 'https://coursera.org/verify/specialization/288QHZ5FL97M' },
-    items: [
-      { name: 'AWS Foundations and Core Services', issuer: 'Packt · Coursera', date: 'Jul 2026', link: 'https://coursera.org/verify/9A483W5VDOI8' },
-      { name: 'AWS Networking, Compute & IAM Architecture', issuer: 'Packt · Coursera', date: 'Jul 2026', link: 'https://coursera.org/verify/81RY6JCL6ZYV' },
-      { name: 'Advanced AWS Deployment, Databases & Optimization', issuer: 'Packt · Coursera', date: 'Jul 2026', link: 'https://coursera.org/verify/LWE7O3C75LUZ' }
-    ]
-  },
-  {
-    title: 'IBM RAG and Agentic AI Professional Certificate',
-    icon: CERT_ICON,
-    collapsible: true,
-    issuer: 'IBM',
-    dateRange: 'Aug 2026 – Sep 2026',
-    mainItem: { shortName: 'IBM RAG and Agentic AI Professional Certificate', date: 'Sep 2026', link: 'https://coursera.org/verify/professional-cert/951YBBZ42OSY' },
-    items: [
-      { name: 'Develop Generative AI Applications: Get Started', issuer: 'IBM', date: 'Aug 2026', link: 'https://coursera.org/verify/0DCDBI140NPN' },
-      { name: 'Build RAG Applications: Get Started', issuer: 'IBM', date: 'Aug 2026', link: 'https://coursera.org/verify/QU4BKSV10SL7' },
-      { name: 'Vector Databases for RAG: An Introduction', issuer: 'IBM', date: 'Aug 2026', link: 'https://coursera.org/verify/9BVDOTL3HGGD' },
-      { name: 'Advanced RAG with Vector Databases and Retrievers', issuer: 'IBM', date: 'Aug 2026', link: 'https://coursera.org/verify/1L7EGAQ94135' },
-      { name: 'Build Multimodal Generative AI Applications', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/L36TT3J2RALB' },
-      { name: 'Fundamentals of Building AI Agents', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/HEI8XXD4VSOI' },
-      { name: 'Agentic AI with LangChain and LangGraph', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/XH8A43HDLU8L' },
-      { name: 'Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/LXH49VX9HKP3' },
-      { name: 'Build AI Agents using MCP', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/JJCEDZ51YGXF' },
-      { name: 'RAG and Agentic AI Capstone Project', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/L0ERY482CCA4' }
-    ]
-  },
-  {
-    title: 'IBM Full-Stack JavaScript Developer Professional Certificate',
-    icon: CERT_ICON,
-    collapsible: true,
-    issuer: 'IBM',
-    dateRange: 'In progress · Nov 2026',
-    items: [
-      { name: 'Introduction to Containers with Docker, Kubernetes & OpenShift', issuer: 'IBM', date: 'Nov 2026', link: 'https://coursera.org/verify/M749VSA5P06S' }
-    ]
-  },
-  {
-    title: 'AI Engineering',
-    icon: CERT_ICON,
-    collapsible: true,
-    issuer: 'SmartBridge × Google for Developers',
-    dateRange: 'Jul 2025',
-    items: [
-      { name: 'Artificial Intelligence (Credit Course)', issuer: 'SmartBridge × Google for Developers', date: 'Jul 2025', link: null }
-    ]
-  },
-  {
-    title: 'Anthropic Courses',
-    icon: COURSE_ICON,
-    collapsible: true,
-    issuer: 'Anthropic',
-    items: [
-      { name: 'AI Fluency: Framework & Foundations', issuer: 'Anthropic', date: '2026', status: 'completed', link: 'assets/certificates/anthropic/anthropic-ai-fluency.pdf' },
-      { name: 'Introduction to Model Context Protocol', issuer: 'Anthropic', date: 'Feb 2026', status: 'completed', link: 'https://verify.skilljar.com/c/8v2nanvk5wsh' },
-      { name: 'Model Context Protocol: Advanced Topics', issuer: 'Anthropic', date: 'Feb 2026', status: 'completed', link: 'https://verify.skilljar.com/c/4xy6huookznu' },
-      { name: 'Claude Code in Action', issuer: 'Anthropic', date: 'Feb 2026', status: 'completed', link: 'https://verify.skilljar.com/c/4ae9pz865x6p' },
-      { name: 'Introduction to Agent Skills', issuer: 'Anthropic', date: null, status: 'completed', link: null },
-      { name: 'Introduction to Subagents', issuer: 'Anthropic', date: null, status: 'completed', link: null },
-      { name: 'Building with the Claude API', issuer: 'Anthropic', date: null, status: 'in-progress', link: null }
-    ]
-  }
+const CERTS = [
+  ['IBM RAG and Agentic AI Professional Certificate', 'IBM · Sep 2026', 'https://coursera.org/verify/professional-cert/951YBBZ42OSY'],
+  ['Model Context Protocol: Advanced Topics', 'Anthropic · Feb 2026', 'https://verify.skilljar.com/c/4xy6huookznu'],
+  ['Introduction to Model Context Protocol', 'Anthropic · Feb 2026', 'https://verify.skilljar.com/c/8v2nanvk5wsh'],
+  ['AWS Solutions Architect Associate (SAA-C03) Specialization', 'Packt · Coursera · Jul 2026', 'https://coursera.org/verify/specialization/288QHZ5FL97M'],
+  ['Claude Code in Action', 'Anthropic · Feb 2026', 'https://verify.skilljar.com/c/4ae9pz865x6p'],
+  ['Artificial Intelligence (credit course)', 'SmartBridge × Google for Developers · Jul 2025', null]
 ];
-
-function renderCertGroupItem(item) {
-  const statusTag = item.status
-    ? `<span class="cert-group-item-status${item.status === 'in-progress' ? ' in-progress' : ''}">${item.status === 'in-progress' ? 'In Progress' : 'Completed Course'}</span>`
-    : '';
-  const inner = `
-      <span class="cert-group-item-name">${item.name}</span>
-      ${statusTag}`;
-  if (!item.link) return `<div class="cert-group-item cert-group-item-static">${inner}</div>`;
-  const action = /\.pdf$/i.test(item.link) ? 'View PDF' : 'Verify';
-  return `<a class="cert-group-item" href="${item.link}" target="_blank" rel="noopener">${inner}<span class="cert-group-item-btn">${action} &#8599;</span></a>`;
-}
-
-function groupMetaParts(g) {
-  return [g.issuer, g.dateRange].filter(Boolean).join(' &middot; ');
-}
-
-function renderCertGroupBlock(g, i) {
-  if (g.collapsible) {
-    const meta = groupMetaParts(g);
-    return `
-      <button type="button" class="cert-group-card cert-group-trigger" data-group-index="${i}">
-        <span class="cert-group-icon">${g.icon}</span>
-        <span class="cert-group-info">
-          <span class="cert-group-name">${g.title}</span>
-          ${meta ? `<span class="cert-group-count">${meta}</span>` : ''}
-        </span>
-        <span class="cert-group-arrow">&rarr;</span>
-      </button>`;
-  }
-}
-
-function renderCertGroups() {
-  document.getElementById('certGroups').innerHTML = CERT_GROUPS.map((g, i) => `
-    <div class="cert-group-block reveal">${renderCertGroupBlock(g, i)}</div>
-  `).join('');
-  document.querySelectorAll('[data-group-index]').forEach(btn => {
-    btn.addEventListener('click', () => openCertModal(Number(btn.dataset.groupIndex)));
-  });
-  window.dispatchEvent(new Event('content-injected'));
-}
-renderCertGroups();
-
-/* ---------------- Certification group modal ---------------- */
-const certModal = document.getElementById('certModal');
-
-function openCertModal(i) {
-  const g = CERT_GROUPS[i];
-  certModal.innerHTML = `
-    <div class="cert-modal-backdrop"></div>
-    <div class="cert-modal-panel" role="dialog" aria-modal="true" aria-label="${g.title}">
-      <button type="button" class="cert-modal-close" aria-label="Close">&times;</button>
-      <div class="cert-modal-head">
-        <span class="cert-group-icon">${g.icon}</span>
-        <div>
-          <h3 class="cert-modal-title">${g.title}</h3>
-          <p class="cert-group-count">
-            ${groupMetaParts(g)}
-          </p>
-        </div>
-      </div>
-      ${g.mainItem ? `
-      <a class="cert-modal-cta" href="${g.mainItem.link}" target="_blank" rel="noopener">
-        <span class="cert-modal-cta-text">
-          <span class="cert-modal-cta-label">${/\.pdf$/i.test(g.mainItem.link) ? 'Full certificate' : 'Verified credential'}</span>
-          <span class="cert-modal-cta-name">${g.mainItem.shortName}</span>
-        </span>
-        <span class="cert-modal-cta-btn">${/\.pdf$/i.test(g.mainItem.link) ? 'View certificate' : 'Verify'} &#8599;</span>
-      </a>
-      <p class="cert-modal-sub">Individual courses</p>` : ''}
-      <div class="cert-group-list">
-        ${g.items.map(renderCertGroupItem).join('')}
-      </div>
-    </div>`;
-  certModal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  certModal.querySelector('.cert-modal-backdrop').addEventListener('click', closeCertModal);
-  certModal.querySelector('.cert-modal-close').addEventListener('click', closeCertModal);
-}
-
-function closeCertModal() {
-  certModal.classList.remove('open');
-  document.body.style.overflow = '';
-  certModal.innerHTML = '';
-}
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && certModal.classList.contains('open')) closeCertModal();
-});
+document.getElementById('certGroups').innerHTML = `<ul class="cert-list reveal">${CERTS.map(([n, m, u]) =>
+  `<li><div><strong>${n}</strong><br><span>${m}</span></div>${u ? `<a href="${u}" target="_blank" rel="noopener">Verify &#8599;</a>` : ''}</li>`).join('')}</ul>`;
+window.dispatchEvent(new Event('content-injected'));
 
 document.querySelectorAll('.resume-menu').forEach(menu => {
   const btn = menu.querySelector('.resume-menu-btn');
