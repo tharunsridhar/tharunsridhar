@@ -1,0 +1,10 @@
+# local audit reports - never publish
+review-*/
+
+# local tool settings
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

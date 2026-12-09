@@ -760,30 +760,30 @@ const CERT_GROUPS = [
     title: 'IBM RAG and Agentic AI Professional Certificate',
     icon: CERT_ICON,
     collapsible: true,
-    issuer: 'IBM · Coursera',
+    issuer: 'IBM',
     dateRange: 'Aug 2026 – Sep 2026',
-    mainItem: { shortName: 'IBM RAG and Agentic AI Professional Certificate', date: 'Sep 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-rag-agentic-ai-professional-certificate.pdf' },
+    mainItem: { shortName: 'IBM RAG and Agentic AI Professional Certificate', date: 'Sep 2026', link: 'https://coursera.org/verify/professional-cert/951YBBZ42OSY' },
     items: [
-      { name: 'Develop Generative AI Applications: Get Started', issuer: 'IBM · Coursera', date: 'Aug 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-1-develop-genai-apps.pdf' },
-      { name: 'Build RAG Applications: Get Started', issuer: 'IBM · Coursera', date: 'Aug 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-2-build-rag-apps.pdf' },
-      { name: 'Vector Databases for RAG: An Introduction', issuer: 'IBM · Coursera', date: 'Aug 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-3-vector-databases-rag.pdf' },
-      { name: 'Advanced RAG with Vector Databases and Retrievers', issuer: 'IBM · Coursera', date: 'Aug 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-4-advanced-rag.pdf' },
-      { name: 'Build Multimodal Generative AI Applications', issuer: 'IBM · Coursera', date: 'Sep 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-5-multimodal-genai.pdf' },
-      { name: 'Fundamentals of Building AI Agents', issuer: 'IBM · Coursera', date: 'Sep 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-6-ai-agents-fundamentals.pdf' },
-      { name: 'Agentic AI with LangChain and LangGraph', issuer: 'IBM · Coursera', date: 'Sep 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-7-langchain-langgraph.pdf' },
-      { name: 'Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI', issuer: 'IBM · Coursera', date: 'Sep 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-8-langgraph-crewai-autogen-beeai.pdf' },
-      { name: 'Build AI Agents using MCP', issuer: 'IBM · Coursera', date: 'Sep 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-10-ai-agents-mcp.pdf' },
-      { name: 'RAG and Agentic AI Capstone Project', issuer: 'IBM · Coursera', date: 'Sep 2026', link: 'assets/certificates/ibm-rag-agentic-ai/ibm-11-capstone.pdf' }
+      { name: 'Develop Generative AI Applications: Get Started', issuer: 'IBM', date: 'Aug 2026', link: 'https://coursera.org/verify/0DCDBI140NPN' },
+      { name: 'Build RAG Applications: Get Started', issuer: 'IBM', date: 'Aug 2026', link: 'https://coursera.org/verify/QU4BKSV10SL7' },
+      { name: 'Vector Databases for RAG: An Introduction', issuer: 'IBM', date: 'Aug 2026', link: 'https://coursera.org/verify/9BVDOTL3HGGD' },
+      { name: 'Advanced RAG with Vector Databases and Retrievers', issuer: 'IBM', date: 'Aug 2026', link: 'https://coursera.org/verify/1L7EGAQ94135' },
+      { name: 'Build Multimodal Generative AI Applications', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/L36TT3J2RALB' },
+      { name: 'Fundamentals of Building AI Agents', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/HEI8XXD4VSOI' },
+      { name: 'Agentic AI with LangChain and LangGraph', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/XH8A43HDLU8L' },
+      { name: 'Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/LXH49VX9HKP3' },
+      { name: 'Build AI Agents using MCP', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/JJCEDZ51YGXF' },
+      { name: 'RAG and Agentic AI Capstone Project', issuer: 'IBM', date: 'Sep 2026', link: 'https://coursera.org/verify/L0ERY482CCA4' }
     ]
   },
   {
     title: 'IBM Full-Stack JavaScript Developer Professional Certificate',
     icon: CERT_ICON,
     collapsible: true,
-    issuer: 'IBM · Coursera',
+    issuer: 'IBM',
     dateRange: 'In progress · Nov 2026',
     items: [
-      { name: 'Introduction to Containers with Docker, Kubernetes & OpenShift', issuer: 'IBM · Coursera', date: 'Nov 2026', link: 'https://coursera.org/verify/M749VSA5P06S' }
+      { name: 'Introduction to Containers with Docker, Kubernetes & OpenShift', issuer: 'IBM', date: 'Nov 2026', link: 'https://coursera.org/verify/M749VSA5P06S' }
     ]
   },
   {
@@ -793,7 +793,7 @@ const CERT_GROUPS = [
     issuer: 'SmartBridge × Google for Developers',
     dateRange: 'Jul 2025',
     items: [
-      { name: 'Artificial Intelligence (Credit Course)', issuer: 'SmartBridge × Google for Developers', date: 'Jul 2025', link: 'assets/certificates/ai-engineering/smartbridge-ai-credit-course.pdf' }
+      { name: 'Artificial Intelligence (Credit Course)', issuer: 'SmartBridge × Google for Developers', date: 'Jul 2025', link: null }
     ]
   },
   {

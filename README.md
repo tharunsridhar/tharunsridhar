@@ -27,3 +27,8 @@ Also: [PhotoShare API](https://github.com/tharunsridhar/photoshare-api), [Finvor
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/tharun-sridhar-5a978029b) &middot; [Portfolio](https://tharunsridhar.github.io/tharunsridhar/) &middot; [LeetCode](https://leetcode.com/u/Tharunsridhar/) &middot; [HackerRank](https://www.hackerrank.com/profile/tharunsridhar) &middot; [Hugging Face](https://huggingface.co/tharunsridhar)
+
+## About this site
+
+Plain HTML, CSS and JavaScript, no framework, deployed to GitHub Pages by `.github/workflows/static.yml`.
+Run locally: `python -m http.server 8765`. Code is MIT licensed; photos, resumes and certificates are not.
