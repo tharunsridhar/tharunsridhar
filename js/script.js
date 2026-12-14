@@ -234,7 +234,7 @@ const PROJECTS = [
     subtitle: 'Role-Based Inventory Management System',
     desc: [
       'Role-based inventory system (Admin / Manager / Employee) with JWT auth and an append-only stock ledger for a fully auditable history',
-      'Row-level locking fixed a race condition found in Locust load tests: at 40 concurrent users, 138 to 195 stock updates per 20-second run were silently lost without it, zero with it',
+      'Row-level locking fixed a race condition found in local Locust load tests: at 40 concurrent users, 138 to 195 stock updates per 20-second run were silently lost without it, zero with it',
       'Redis-cached reports cut 9 queries to 1; Celery handles invoices, low-stock alerts, and nightly reconciliation; runs with one docker compose up'
     ],
     tags: ['Python Backend', 'Django', 'DRF', 'PostgreSQL', 'Redis', 'Celery', 'JWT'],
@@ -251,7 +251,7 @@ const PROJECTS = [
     subtitle: 'Local Services Booking Platform',
     desc: [
       'Local services booking platform with Customer / Provider / Admin roles and a booking state machine',
-      'Double-booking prevented at three layers, down to a PostgreSQL exclusion constraint; load tests of 20, 50 and 100 simultaneous requests for one slot always produce exactly one booking',
+      'Double-booking prevented at three layers, down to a PostgreSQL exclusion constraint; local load tests of 20, 50 and 100 simultaneous requests for one slot always produce exactly one booking',
       '100 automated tests, OpenAPI docs, and CI with lint and typecheck'
     ],
     tags: ['Backend', 'Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'React'],
@@ -278,7 +278,7 @@ const PROJECTS = [
     title: 'Trailmark',
     visual: TRAILMARK_DIAGRAM,
     category: 'AI Engineering',
-    role: ['Team Member', 'AI Dev', 'Backend Dev'],
+    role: ['Team Lead', 'AI Dev', 'Backend Dev'],
     subtitle: 'Evidence-Linked Knowledge Handover',
     desc: [
       'When someone leaves a project, it reads authorised sources, finds gaps, asks the leaver targeted questions, and gives the incoming member a lead-approved handover where every statement links to its source',
