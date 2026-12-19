@@ -12,7 +12,7 @@ Software engineer (B.Tech CSE, VIT '26, Bengaluru) building LLM applications and
 - **[AgentLens](https://github.com/tharunsridhar/agentlens)** &ndash; Traces and evaluates LangGraph agents and fails CI when quality drops. 353 tests, 96% coverage in CI. `Python` `LangGraph`
 - **[FixCompass](https://github.com/tharunsridhar/fixcompass)** &ndash; Names up to 5 files a GitHub issue likely touches; on 5 cases the agent scored 0.27 against 0.26 for keyword search, too few to call. 538 tests. `Python` `LLM agent` &middot; [Demo video](https://github.com/tharunsridhar/fixcompass/releases/download/v0.1.0/fixcompass-open-issue.mp4)
 
-Also: [PhotoShare API](https://github.com/tharunsridhar/photoshare-api), [Finvoro](https://github.com/tharunsridhar/finvoro-finance), [MCP Agent Toolkit](https://github.com/tharunsridhar/mcp-agent-toolkit) and [Task Manager Agent](https://github.com/tharunsridhar/langgraph-task-manager-agent).
+Also: [PhotoShare API](https://github.com/tharunsridhar/photoshare-api) and [Task Manager Agent](https://github.com/tharunsridhar/langgraph-task-manager-agent).
 
 ## Open source
 
