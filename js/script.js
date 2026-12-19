@@ -107,36 +107,6 @@ const INVENTRA_DIAGRAM = archDiagram({
   arrows: ['M80 120H102', 'M228 120H250', 'M352 100H364V35H374', 'M352 120H374', 'M442 160V137', 'M508 185H514V35H510']
 });
 
-const FINVORO_DIAGRAM = archDiagram({
-  h: 215,
-  label: 'Finvoro architecture: a browser calls a versioned Django REST Framework API behind a JWT router; viewsets return only the signed-in user rows, serializers validate, read-only reports compute balances in one query, and PostgreSQL constraints back it all up; Swagger and ReDoc are generated from the code',
-  boxes: [
-    { x: 8, y: 10, w: 84, h: 44, lines: ['Browser', 'Bearer JWT'] },
-    { x: 116, y: 10, w: 124, h: 44, lines: ['URL router', 'JWT · /api/v1/'], hl: true },
-    { x: 264, y: 10, w: 124, h: 44, lines: ['ViewSets', 'own rows only'], hl: true },
-    { x: 412, y: 10, w: 100, h: 196, lines: ['PostgreSQL', 'constraints', '+ indexes'] },
-    { x: 116, y: 76, w: 124, h: 44, lines: ['users app', 'register · login'] },
-    { x: 264, y: 76, w: 124, h: 44, lines: ['Serializers', 'validate first'] },
-    { x: 264, y: 142, w: 124, h: 44, lines: ['Reports', 'read-only · 1 query'] },
-    { x: 116, y: 162, w: 124, h: 44, lines: ['Swagger / ReDoc', 'from the code'] }
-  ],
-  arrows: [{ d: 'M92 32H114', both: true }, 'M240 32H262', 'M388 32H410', 'M178 54V74', 'M326 54V74', 'M388 98H410', 'M388 164H410', 'M240 40H252V164H262']
-});
-
-const MCP_DIAGRAM = archDiagram({
-  h: 130,
-  label: 'MCP Agent Toolkit architecture: a browser UI talks to a FastAPI agent loop backed by a Groq model; the loop uses an MCP ClientSession over stdio to a separate FastMCP server process with 7 tools, 2 resources and 1 prompt, which stores data in SQLite',
-  boxes: [
-    { x: 8, y: 60, w: 80, h: 44, lines: ['Browser UI', 'live trace'] },
-    { x: 112, y: 56, w: 128, h: 52, lines: ['Agent loop', 'MCP ClientSession'], hl: true },
-    { x: 128, y: 6, w: 96, h: 40, lines: ['Groq LLM', 'tool calling'] },
-    { x: 300, y: 40, w: 124, h: 84, lines: ['FastMCP server', '7 tools · 2 res.', '1 prompt'] },
-    { x: 440, y: 60, w: 72, h: 44, lines: ['SQLite', 'toolkit.db'] }
-  ],
-  arrows: ['M88 82H110', { d: 'M176 46V54', both: true }, { d: 'M240 82H298', both: true }, 'M424 82H438'],
-  notes: [{ x: 269, y: 76, t: 'stdio' }]
-});
-
 const TRAILMARK_DIAGRAM = archDiagram({
   h: 250,
   label: 'Trailmark architecture: repo, documents, chat and tasks feed an LLM extract step; a code check confirms every quote exists in its source, a second LLM call verifies each claim, rules in code add conflicts and gaps, a lead reviews and approves into PostgreSQL, and role access plus redaction decide what the incoming member sees',
@@ -261,20 +231,6 @@ const PROJECTS = [
     ]
   },
   {
-    title: 'Finvoro',
-    visual: FINVORO_DIAGRAM,
-    category: 'Backend',
-    role: 'Backend Dev',
-    subtitle: 'Personal Finance Management API',
-    desc: [
-      'Django REST Framework API for multi-account tracking, categorized transactions, monthly budgets, and spending reports',
-      'JWT auth with per-user data isolation on every endpoint; balances and budget figures computed live, never stored stale',
-      'Versioned API with Swagger/ReDoc docs and a pytest suite'
-    ],
-    tags: ['Python Backend', 'Django', 'DRF', 'PostgreSQL', 'JWT', 'pytest'],
-    links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/finvoro-finance', icon: 'github' }]
-  },
-  {
     title: 'Trailmark',
     visual: TRAILMARK_DIAGRAM,
     category: 'AI Engineering',
@@ -321,20 +277,6 @@ const PROJECTS = [
       { label: 'GitHub', href: 'https://github.com/tharunsridhar/fixcompass', icon: 'github' },
       { label: 'Demo Video', href: 'https://github.com/tharunsridhar/fixcompass/releases/download/v0.1.0/fixcompass-open-issue.mp4', icon: 'external' }
     ]
-  },
-  {
-    title: 'MCP Agent Toolkit',
-    visual: MCP_DIAGRAM,
-    category: 'AI Engineering',
-    role: 'AI Dev',
-    subtitle: 'Model Context Protocol Server & Agent, Built from Scratch',
-    desc: [
-      'Real FastMCP server (Tools, Resources, Prompt) running as its own process; the agent reaches it only through an MCP client session over stdio',
-      'UI shows live discovery results and a per-turn call trace of actual protocol traffic, not a simulation',
-      'Swapping in any third-party MCP server needs no change to the agent loop; tests drive the real server with no API key'
-    ],
-    tags: ['AI Dev', 'MCP', 'FastMCP', 'Groq', 'FastAPI', 'Pytest'],
-    links: [{ label: 'GitHub', href: 'https://github.com/tharunsridhar/mcp-agent-toolkit', icon: 'github' }]
   },
   {
     title: 'Task Manager Agent',
